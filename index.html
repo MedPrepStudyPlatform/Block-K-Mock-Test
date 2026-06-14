@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>MedPrep · Block-K · Mock Test</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700&family=Outfit:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        background: #f5fafd;
+        color: #15304c;
+        line-height: 1.5;
+        min-height: 100vh;
+        scroll-behavior: smooth;
+        display: flex;
+        flex-direction: column;
+    }
+
+    /* ========== PMDC HEADER STYLES (Block-J style) ========== */
+    .pmdc-header {
+        background: linear-gradient(135deg, #0a2c48 0%, #0e3a5c 100%);
+        color: white;
+        padding: 16px 20px;
+        text-align: center;
+        border-bottom: 4px solid #1ecbe1;
+    }
+
+    .pmdc-title {
+        font-size: clamp(1.4rem, 5vw, 1.8rem);
+        font-weight: 700;
+        letter-spacing: 1px;
+        margin-bottom: 6px;
+    }
+
+    .pmdc-subtitle {
+        font-size: clamp(0.7rem, 3vw, 0.9rem);
+        opacity: 0.9;
+    }
+
+    /* ========== MAIN HEADER WITH LOGO (Block-J style) ========== */
+    .main-header {
+        background: #0a2c48;
+        color: white;
+        padding: 12px 20px;
+        text-align: center;
+    }
+
+    .logo-wrapper {
+        background: white;
+        padding: 8px 25px;
+        border-radius: 50px;
+        display: inline-flex;
+        border: 2px solid #1ecbe1;
+    }
+
+    .logo-img {
+        height: 55px;
+        width: auto;
+        object-fit: contain;
+        mix-blend-mode: multiply;
+    }
+
+    /* ========== STICKY TIMER BAR ========== */
+    .sticky-container {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: #f5fafd;
+        padding: 8px 0;
+        border-bottom: 1px solid #cde1f0;
+    }
+
+    .timer-bar {
+        background: #0a2c48;
+        border-radius: 50px;
+        padding: 8px 20px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 12px;
+        border: 1px solid #1ecbe1;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        width: fit-content;
+        margin: 0 auto;
+    }
+
+    .timer-label {
+        font-size: 0.8rem;
+        color: #ffffff;
+        opacity: 0.8;
+    }
+
+    .timer-label i {
+        color: #1ecbe1;
+        margin-right: 5px;
+    }
+
+    .timer-display {
+        font-family: 'Outfit', monospace;
+        font-size: 1.3rem;
+        font-weight: 800;
+        color: #1ecbe1;
+        letter-spacing: 1px;
+    }
+
+    .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 20px;
+        flex: 1;
+    }
+
+    /* Blueprint / Weightage Section */
+    .weightage-section {
+        max-width: 1000px;
+        width: 95%;
+        margin: 25px auto;
+        padding: 0 15px;
+    }
+
+    .weightage-card {
+        background: white;
+        border-radius: 24px;
+        border: 2px solid #1ecbe1;
+        overflow: hidden;
+        box-shadow: 0 15px 30px -12px rgba(0,0,0,0.15);
+    }
+
+    .weightage-header {
+        background: #0a2c48;
+        color: white;
+        padding: 18px;
+        text-align: center;
+    }
+
+    .weightage-header h2 {
+        font-family: 'Outfit', sans-serif;
+        font-size: clamp(1.2rem, 4vw, 1.6rem);
+        margin-bottom: 5px;
+    }
+
+    .weightage-header p {
+        font-size: clamp(0.7rem, 2.5vw, 0.85rem);
+        opacity: 0.8;
+    }
+
+    .weightage-table {
+        padding: 20px;
+    }
+
+    .weightage-row {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 0;
+        border-bottom: 1px solid #e2edf2;
+        gap: 10px;
+    }
+
+    .weightage-subject {
+        font-weight: 700;
+        font-size: clamp(0.85rem, 3vw, 1rem);
+        color: #0a2c48;
+    }
+
+    .weightage-stats {
+        display: flex;
+        gap: 20px;
+    }
+
+    .weightage-percent {
+        color: #1ecbe1;
+        font-weight: 800;
+    }
+
+    .weightage-mcq {
+        color: #5a7b9a;
+    }
+
+    .total-row {
+        background: #e0f2fe;
+        margin-top: 12px;
+        padding: 12px 0;
+        border-radius: 14px;
+        font-weight: 800;
+    }
+
+    .difficulty-box {
+        background: #f8fafc;
+        border-radius: 18px;
+        padding: 18px;
+        margin-top: 18px;
+    }
+
+    .difficulty-item {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 12px;
+        margin: 12px 0;
+    }
+
+    .difficulty-label {
+        width: 80px;
+        font-weight: 700;
+    }
+
+    .difficulty-bar {
+        flex: 1;
+        min-width: 120px;
+        height: 12px;
+        background: #e2e8f0;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .difficulty-bar div {
+        height: 100%;
+        border-radius: 6px;
+    }
+
+    .easy-fill { width: 30%; background: #10b981; }
+    .moderate-fill { width: 50%; background: #f59e0b; }
+    .difficult-fill { width: 20%; background: #ef4444; }
+
+    .exam-info {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 15px;
+        margin-top: 18px;
+        padding-top: 15px;
+        border-top: 1px solid #e2edf2;
+    }
+
+    .exam-info-item {
+        text-align: center;
+        padding: 8px;
+    }
+
+    .start-btn-container {
+        text-align: center;
+        margin: 20px 0 30px;
+    }
+
+    .start-test-btn {
+        background: #1ecbe1;
+        color: #0a2c48;
+        border: none;
+        padding: 14px 40px;
+        border-radius: 50px;
+        font-weight: 800;
+        font-size: clamp(1rem, 4vw, 1.2rem);
+        cursor: pointer;
+        transition: 0.2s;
+        box-shadow: 0 6px 15px rgba(30,203,225,0.3);
+    }
+
+    .start-test-btn:hover {
+        transform: translateY(-2px);
+        background: #17b3c7;
+    }
+
+    .test-section {
+        display: none;
+    }
+
+    /* Score Panel */
+    .score-panel {
+        background: #0a2c48;
+        border-radius: 60px;
+        padding: 16px 25px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 18px -6px rgba(10, 44, 72, 0.5);
+        border: 1px solid #1ecbe1;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .score-panel.hidden-panel {
+        display: none;
+    }
+
+    .score-title {
+        font-family: 'Outfit', sans-serif;
+        color: #1ecbe1;
+        font-size: 1.2rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 600;
+    }
+
+    .score-title i {
+        color: #1ecbe1;
+    }
+
+    .score-value {
+        background: #1ecbe1;
+        color: #0a2c48;
+        padding: 6px 20px;
+        border-radius: 40px;
+        font-weight: 700;
+        font-size: 1.1rem;
+        letter-spacing: 0.3px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .score-detail {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        margin-top: 10px;
+        font-size: clamp(0.7rem, 2.5vw, 0.8rem);
+        background: rgba(30,203,225,0.1);
+        padding: 10px 20px;
+        border-radius: 50px;
+        width: 100%;
+    }
+
+    .score-detail span {
+        color: #ffffff;
+        font-weight: 500;
+    }
+
+    .score-detail span span {
+        color: #1ecbe1;
+        font-weight: 700;
+    }
+
+    /* MCQ Card Styles */
+    .mcq-card {
+        background: white;
+        border-radius: 24px;
+        padding: 22px;
+        margin-bottom: 25px;
+        border: 1px solid #cde1f0;
+        box-shadow: 0 6px 14px -6px #aac9e2;
+        transition: all 0.2s ease;
+    }
+
+    .mcq-card:hover {
+        box-shadow: 0 10px 20px -8px #aac9e2;
+    }
+
+    .mcq-card.correct-ans {
+        border-left: 8px solid #10b981;
+        background: #f0fdf4;
+    }
+
+    .mcq-card.wrong-ans {
+        border-left: 8px solid #f44336;
+        background: #fff3f5;
+    }
+
+    .mcq-card.unanswered-ans {
+        border-left: 8px solid #ff9800;
+        background: #fff8e7;
+    }
+
+    .q-num {
+        font-weight: 700;
+        color: #0a2c48;
+        font-size: 1.1rem;
+        margin-bottom: 12px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .question-text {
+        font-weight: 600;
+        font-size: 1rem;
+        margin-bottom: 18px;
+        color: #1a3a5a;
+        line-height: 1.6;
+    }
+
+    .options {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 15px 0;
+    }
+
+    .option {
+        background: #f1f9ff;
+        padding: 12px 18px;
+        border-radius: 40px;
+        border: 1px solid #c3dcf2;
+        cursor: pointer;
+        transition: all 0.2s ease;
+        font-size: 0.9rem;
+        width: 100%;
+    }
+
+    .option:hover {
+        background: #d7ecfd;
+        border-color: #1ecbe1;
+        transform: translateX(3px);
+    }
+
+    .option.selected {
+        background: #1ecbe1;
+        color: #0a2c48;
+        border-color: #0a2c48;
+        font-weight: 600;
+    }
+
+    .option.correct-option {
+        background: #10b981;
+        color: white;
+        border-color: #0e6e4a;
+        font-weight: 600;
+        pointer-events: none;
+    }
+
+    .option.wrong-option {
+        background: #f8d7da;
+        color: #721c24;
+        border-color: #f5c6cb;
+        pointer-events: none;
+    }
+
+    .explanation-box {
+        margin-top: 20px;
+        background: #f4f9ff;
+        padding: 16px 20px;
+        border-radius: 20px;
+        border-left: 5px solid #0a2c48;
+        display: none;
+        font-size: 0.9rem;
+    }
+
+    .explanation-box.show {
+        display: block;
+    }
+
+    .exp-title {
+        font-weight: 700;
+        color: #0a2c48;
+        margin-bottom: 8px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+    }
+
+    .submit-wrapper {
+        display: flex;
+        justify-content: center;
+        margin: 30px 0 50px;
+    }
+
+    .primary-btn {
+        padding: 14px 36px;
+        border-radius: 60px;
+        font-weight: 700;
+        font-size: 1rem;
+        border: none;
+        cursor: pointer;
+        background: #0a2c48;
+        color: white;
+        transition: all 0.2s ease;
+        font-family: 'Inter', sans-serif;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .primary-btn:hover {
+        background: #1ecbe1;
+        color: #0a2c48;
+        transform: scale(1.02);
+    }
+
+    .primary-btn.disabled-btn,
+    .primary-btn:disabled {
+        background: #9aaebf;
+        color: #f0f4f8;
+        cursor: not-allowed;
+        transform: none;
+        pointer-events: none;
+    }
+
+    /* Footer */
+    .footer {
+        background: #0a2c48;
+        color: white;
+        text-align: center;
+        padding: 20px;
+        border-top: 4px solid #1ecbe1;
+        margin-top: 20px;
+    }
+
+    .footer i {
+        color: #1ecbe1;
+    }
+
+    .footer p {
+        font-weight: 700;
+        margin: 0;
+        font-size: 0.85rem;
+    }
+
+    /* Responsive Styles */
+    @media (max-width: 768px) {
+        .container { padding: 0 15px; }
+        .score-panel { padding: 14px 18px; flex-direction: column; text-align: center; border-radius: 30px; }
+        .score-title { font-size: 1rem; justify-content: center; }
+        .score-value { font-size: 1rem; padding: 5px 16px; }
+        .options { gap: 10px; }
+        .option { padding: 10px 16px; font-size: 0.85rem; }
+        .question-text { font-size: 0.95rem; }
+        .mcq-card { padding: 18px; }
+        .primary-btn { padding: 12px 28px; font-size: 0.9rem; }
+        .footer { padding: 16px 20px; }
+        .weightage-table { padding: 15px; }
+        .weightage-row { flex-direction: column; align-items: flex-start; gap: 5px; }
+        .difficulty-item { flex-wrap: wrap; }
+        .difficulty-bar { min-width: 100%; order: 1; margin-top: 5px; }
+        .exam-info { grid-template-columns: repeat(2, 1fr); gap: 10px; }
+        
+        .logo-img { height: 45px; }
+        .logo-wrapper { padding: 6px 18px; }
+        .timer-display { font-size: 1.1rem; }
+        .timer-bar { padding: 6px 16px; }
+    }
+
+    @media (max-width: 480px) {
+        .container { padding: 0 12px; }
+        .mcq-card { padding: 15px; border-radius: 20px; }
+        .question-text { font-size: 0.9rem; }
+        .option { padding: 8px 14px; font-size: 0.8rem; }
+        .explanation-box { padding: 12px 15px; font-size: 0.85rem; }
+        .score-value { font-size: 0.9rem; }
+        .footer { padding: 14px 16px; }
+        .weightage-section { width: 98%; margin: 15px auto; }
+        .exam-info { grid-template-columns: 1fr; }
+        
+        .logo-img { height: 38px; }
+        .logo-wrapper { padding: 5px 14px; }
+        .timer-display { font-size: 1rem; }
+        .timer-bar { padding: 5px 12px; }
+        .timer-label { font-size: 0.7rem; }
+    }
+    </style>
+</head>
+<body>
+
+<!-- SINGLE HEADER (Visible before AND after starting test) -->
+<div id="mainHeader" class="pmdc-header">
+    <div class="pmdc-title">Block-K</div>
+    <div class="pmdc-subtitle">KMU 4th Year MBBS</div>
+    <div class="pmdc-subtitle">GIT & Hepatobiliary-II Module</div>
+    <div class="pmdc-subtitle">Mock Test</div>
+</div>
+
+<!-- Blueprint / Weightage Section -->
+<div id="weightageSection" class="weightage-section">
+    <div class="weightage-card">
+        <div class="weightage-header">
+            <h2><i class="fas fa-brain"></i> Blue Print</h2>
+            <p>Block-K · 4th Year MBBS · KMU</p>
+        </div>
+        <div class="weightage-table">
+            <div class="weightage-row"><div class="weightage-subject">Pathology / Microbiology</div><div class="weightage-stats"><span class="weightage-percent">34%</span><span class="weightage-mcq">41 MCQs</span></div></div>
+            <div class="weightage-row"><div class="weightage-subject">Pharmacology</div><div class="weightage-stats"><span class="weightage-percent">13%</span><span class="weightage-mcq">16 MCQs</span></div></div>
+            <div class="weightage-row"><div class="weightage-subject">Forensic Medicine</div><div class="weightage-stats"><span class="weightage-percent">13%</span><span class="weightage-mcq">16 MCQs</span></div></div>
+            <div class="weightage-row"><div class="weightage-subject">Community Medicine</div><div class="weightage-stats"><span class="weightage-percent">15%</span><span class="weightage-mcq">18 MCQs</span></div></div>
+            <div class="weightage-row"><div class="weightage-subject">Medicine</div><div class="weightage-stats"><span class="weightage-percent">9%</span><span class="weightage-mcq">11 MCQs</span></div></div>
+            <div class="weightage-row"><div class="weightage-subject">Surgery</div><div class="weightage-stats"><span class="weightage-percent">10%</span><span class="weightage-mcq">12 MCQs</span></div></div>
+            <div class="weightage-row"><div class="weightage-subject">Minor Subjects</div><div class="weightage-stats"><span class="weightage-percent">6%</span><span class="weightage-mcq">6 MCQs</span></div></div>
+            <div class="weightage-row total-row"><div class="weightage-subject">TOTAL</div><div class="weightage-stats"><span class="weightage-percent">100%</span><span class="weightage-mcq">120 MCQs</span></div></div>
+            <div class="exam-info">
+                <div class="exam-info-item"><i class="fas fa-clock"></i><br><strong>Duration</strong><br>135 Minutes</div>
+                <div class="exam-info-item"><i class="fas fa-question-circle"></i><br><strong>Total MCQs</strong><br>120</div>
+            </div>
+        </div>
+    </div>
+    <div class="start-btn-container"><button class="start-test-btn" onclick="startTest()"><i class="fas fa-play"></i> Start Block-K Exam</button></div>
+</div>
+
+<!-- Test Section -->
+<div id="testSection" class="test-section">
+    <!-- Logo Section -->
+    <header class="main-header">
+        <div class="logo-wrapper">
+            <img src="Gemini_Generated_Image_n3wf4vn3wf4vn3wf.jpg" alt="KMU Logo" class="logo-img">
+        </div>
+    </header>
+
+    <!-- Sticky Timer Bar Only -->
+    <div class="sticky-container">
+        <div class="container">
+            <div class="timer-bar">
+                <span class="timer-label"><i class="fas fa-hourglass-half"></i> Time Remaining:</span>
+                <span class="timer-display" id="timerDisplay">02:15:00</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div id="scorePanelContainer" class="score-panel hidden-panel"></div>
+        <div id="mcqContent"></div>
+    </div>
+</div>
+
+<footer class="footer">
+    <div style="margin-bottom: 8px;">
+        <i class="fas fa-user-md" style="font-size: 1.5rem; color: #1ecbe1;"></i>
+    </div>
+    <p style="font-weight: 700; margin: 0; font-size: 0.85rem;">© MedPrep · All Rights Reserved.</p>
+</footer>
+
+<script>
+    // ============================================================
+    // BLOCK-K MCQ BANK - EMPTY ARRAY
+    // Paste your MCQs here subject-wise
+    // ============================================================
+    
+    const questions = [
+       
+	   
+	   
+	   	// ============================================================
+// PATHOLOGY MCQs (41 questions)
+// GIT & Hepatobiliary-II Module - Block-K
+// Mix of Scenario (50%) and Theory (50%)
+// Correct answers evenly distributed (A=8, B=9, C=8, D=8, E=8)
+// ============================================================
+
+{
+    "id": 1,
+    "subject": "pathology",
+    "question": "A 55-year-old man presents with a painless swelling in the left parotid region that has been slowly growing for 2 years. On examination, there is a firm, mobile mass in the tail of the parotid gland. Fine needle aspiration shows pleomorphic adenoma. Which of the following is the most characteristic microscopic feature of this tumor?",
+    "options": [
+        "Psammoma bodies and whorled pattern",
+        "Ductal structures with eosinophilic cells and oncocytic change",
+        "Epithelial and myoepithelial cells with chondromyxoid stroma",
+        "Lymphoid aggregates with germinal centers and epithelial islands",
+        "Acinar cells with zymogen granules and microcysts"
+    ],
+    "correct": 2,
+    "explanation": "Pleomorphic adenoma shows biphasic pattern of epithelial and myoepithelial cells embedded in chondromyxoid and occasionally osseous stroma."
+},
+{
+    "id": 2,
+    "subject": "pathology",
+    "question": "A 60-year-old woman with rheumatoid arthritis presents with dry mouth and bilateral parotid enlargement for 6 months. Labial salivary gland biopsy shows lymphocytic infiltration with germinal center formation and destruction of acini. Which of the following is the most likely diagnosis?",
+    "options": [
+        "Pleomorphic adenoma",
+        "Warthin tumor",
+        "Mucoepidermoid carcinoma",
+        "Adenoid cystic carcinoma",
+        "Sjogren syndrome"
+    ],
+    "correct": 4,
+    "explanation": "Sjogren syndrome is an autoimmune disorder characterized by lymphocytic infiltration of salivary and lacrimal glands, leading to xerostomia and keratoconjunctivitis sicca."
+},
+{
+    "id": 3,
+    "subject": "pathology",
+    "question": "A 72-year-old man with long-standing GERD presents with progressive dysphagia to solids. Barium swallow shows a circumferential narrowing in the distal esophagus. Biopsy reveals intestinal metaplasia with goblet cells. What is the most important clinical significance of this finding?",
+    "options": [
+        "It is a normal age-related change",
+        "It increases risk of esophageal squamous cell carcinoma",
+        "It increases risk of esophageal adenocarcinoma",
+        "It is reversible with antacids alone",
+        "It indicates achalasia cardia"
+    ],
+    "correct": 2,
+    "explanation": "Barrett esophagus (intestinal metaplasia) is a premalignant condition associated with chronic GERD and carries increased risk of developing esophageal adenocarcinoma."
+},
+{
+    "id": 4,
+    "subject": "pathology",
+    "question": "A 45-year-old woman presents with acute odynophagia and retrosternal chest pain. She is post-kidney transplant on immunosuppressive therapy. Endoscopy reveals multiple punched-out ulcers in the mid-esophagus. Biopsy shows multinucleated giant cells with intranuclear inclusions. What is the most likely etiology?",
+    "options": [
+        "Candida albicans",
+        "Cytomegalovirus",
+        "Herpes simplex virus",
+        "Radiation esophagitis",
+        "Eosinophilic esophagitis"
+    ],
+    "correct": 2,
+    "explanation": "HSV esophagitis typically occurs in immunocompromised patients and presents with punched-out ulcers. Histology shows multinucleated giant cells with Cowdry type A intranuclear inclusions."
+},
+{
+    "id": 5,
+    "subject": "pathology",
+    "question": "Which of the following is the most common type of esophagitis worldwide?",
+    "options": [
+        "Eosinophilic esophagitis",
+        "Candida esophagitis",
+        "Herpes esophagitis",
+        "Reflux esophagitis",
+        "Drug-induced esophagitis"
+    ],
+    "correct": 3,
+    "explanation": "Reflux esophagitis is the most common type of esophagitis worldwide, caused by repeated exposure of the esophageal mucosa to gastric acid and pepsin."
+},
+{
+    "id": 6,
+    "subject": "pathology",
+    "question": "A 50-year-old man with history of chronic NSAID use presents with epigastric pain and melena. Endoscopy reveals a deep ulcer in the gastric antrum with a clean base. Which of the following is the most important etiologic factor in the pathogenesis of this condition?",
+    "options": [
+        "Helicobacter pylori infection",
+        "Autoimmune destruction of parietal cells",
+        "Increased gastrin production",
+        "Decreased mucosal prostaglandin synthesis",
+        "Bile reflux"
+    ],
+    "correct": 3,
+    "explanation": "NSAIDs inhibit cyclooxygenase-1 (COX-1), reducing prostaglandin synthesis and leading to decreased mucosal protection, increased acid secretion, and ulcer formation."
+},
+{
+    "id": 7,
+    "subject": "pathology",
+    "question": "A 35-year-old man presents with recurrent epigastric pain that improves with food. Urea breath test is positive. Endoscopy shows a duodenal ulcer. Which of the following statements about Helicobacter pylori is correct?",
+    "options": [
+        "It is a Gram-positive rod",
+        "It colonizes the duodenal bulb exclusively",
+        "It produces urease that neutralizes gastric acid",
+        "It is not associated with gastric lymphoma",
+        "It is sensitive to penicillin alone"
+    ],
+    "correct": 2,
+    "explanation": "H. pylori produces urease, which converts urea to ammonia, neutralizing gastric acid and allowing colonization of the gastric mucosa. It is a Gram-negative spiral rod."
+},
+{
+    "id": 8,
+    "subject": "pathology",
+    "question": "A 65-year-old man with cirrhosis presents with hematemesis. Endoscopy reveals large esophageal varices. Which of the following is the most important pathophysiologic mechanism leading to variceal bleeding in this patient?",
+    "options": [
+        "Decreased hepatic synthetic function",
+        "Portal hypertension with portosystemic shunting",
+        "Coagulopathy from vitamin K deficiency",
+        "Thrombocytopenia from hypersplenism",
+        "Increased hepatic arterial flow"
+    ],
+    "correct": 1,
+    "explanation": "Portal hypertension causes increased pressure in the portal vein, leading to formation of portosystemic collaterals including esophageal varices, which are prone to rupture and bleeding."
+},
+{
+    "id": 9,
+    "subject": "pathology",
+    "question": "Which of the following liver function tests is the most sensitive marker of hepatocellular injury?",
+    "options": [
+        "Alkaline phosphatase (ALP)",
+        "Gamma-glutamyl transferase (GGT)",
+        "Aspartate aminotransferase (AST)",
+        "Alanine aminotransferase (ALT)",
+        "Bilirubin"
+    ],
+    "correct": 3,
+    "explanation": "ALT is more specific for hepatocellular injury than AST because it is primarily found in hepatocytes, while AST is also present in heart, muscle, and kidney."
+},
+{
+    "id": 10,
+    "subject": "pathology",
+    "question": "A 30-year-old woman presents with fatigue, pruritus, and jaundice. Laboratory studies show elevated alkaline phosphatase and GGT with mild ALT elevation. Anti-mitochondrial antibody is positive. Which of the following is the most likely diagnosis?",
+    "options": [
+        "Autoimmune hepatitis",
+        "Primary biliary cholangitis",
+        "Primary sclerosing cholangitis",
+        "Viral hepatitis",
+        "Wilson disease"
+    ],
+    "correct": 1,
+    "explanation": "Primary biliary cholangitis presents with cholestatic pattern (elevated ALP, GGT), positive anti-mitochondrial antibodies (AMA), and is more common in middle-aged women."
+},
+{
+    "id": 11,
+    "subject": "pathology",
+    "question": "A 45-year-old man with history of intravenous drug use presents with jaundice, dark urine, and fatigue. Labs show ALT 1200 U/L, AST 900 U/L, total bilirubin 8 mg/dL. HBsAg is positive, IgM anti-HBc is positive. What is the correct interpretation of these serologies?",
+    "options": [
+        "Chronic hepatitis B infection",
+        "Acute hepatitis B infection",
+        "Past resolved hepatitis B infection",
+        "Vaccinated against hepatitis B",
+        "Hepatitis B with delta superinfection"
+    ],
+    "correct": 1,
+    "explanation": "IgM anti-HBc indicates acute hepatitis B infection, while HBsAg positivity confirms current infection. IgG anti-HBc appears later and persists for life."
+},
+{
+    "id": 12,
+    "subject": "pathology",
+    "question": "A 60-year-old man with chronic hepatitis C infection presents with abdominal pain, weight loss, and increasing abdominal girth. AFP level is 500 ng/mL. CT shows a 4 cm mass in the right hepatic lobe with arterial enhancement and washout on portal venous phase. What is the most likely diagnosis?",
+    "options": [
+        "Hepatic adenoma",
+        "Focal nodular hyperplasia",
+        "Hepatocellular carcinoma",
+        "Cholangiocarcinoma",
+        "Metastatic colon cancer"
+    ],
+    "correct": 2,
+    "explanation": "Hepatocellular carcinoma (HCC) typically shows arterial enhancement and portal venous washout on imaging. Risk factors include cirrhosis from hepatitis B, C, or alcohol."
+},
+{
+    "id": 13,
+    "subject": "pathology",
+    "question": "Which of the following is the most common benign tumor of the liver?",
+    "options": [
+        "Focal nodular hyperplasia",
+        "Hepatic adenoma",
+        "Hemangioma",
+        "Bile duct adenoma",
+        "Lipoma"
+    ],
+    "correct": 2,
+    "explanation": "Cavernous hemangioma is the most common benign liver tumor, typically asymptomatic and discovered incidentally on imaging."
+},
+{
+    "id": 14,
+    "subject": "pathology",
+    "question": "A 55-year-old woman presents with RUQ pain, fever, and jaundice. Ultrasound shows gallstones and a thickened gallbladder wall. Cholecystectomy is performed. Gross examination reveals a porcelain gallbladder. What is the clinical significance of this finding?",
+    "options": [
+        "It is a normal variant",
+        "It indicates acute cholecystitis",
+        "It is associated with increased risk of gallbladder cancer",
+        "It requires no further management",
+        "It indicates choledocholithiasis"
+    ],
+    "correct": 2,
+    "explanation": "Porcelain gallbladder (calcified gallbladder wall) is associated with an increased risk of gallbladder adenocarcinoma, though the risk may be lower than previously thought."
+},
+{
+    "id": 15,
+    "subject": "pathology",
+    "question": "A 40-year-old man presents with recurrent epigastric pain radiating to the back, worsening after meals. He has a history of heavy alcohol use. Serum amylase and lipase are elevated 5 times normal. What is the most common cause of acute pancreatitis in this patient?",
+    "options": [
+        "Gallstones",
+        "Alcohol use",
+        "Hypertriglyceridemia",
+        "Drug-induced",
+        "Post-ERCP"
+    ],
+    "correct": 1,
+    "explanation": "Alcohol use and gallstones are the two most common causes of acute pancreatitis. In this patient with heavy alcohol use, alcohol is the most likely etiology."
+},
+{
+    "id": 16,
+    "subject": "pathology",
+    "question": "A 65-year-old man with chronic pancreatitis presents with weight loss, abdominal pain, and new-onset diabetes. CT shows a hypodense mass in the head of pancreas with dilation of the common bile duct and pancreatic duct. What is the most likely diagnosis?",
+    "options": [
+        "Pancreatic pseudocyst",
+        "Pancreatic adenocarcinoma",
+        "Autoimmune pancreatitis",
+        "Pancreatic neuroendocrine tumor",
+        "Chronic pancreatitis with fibrosis"
+    ],
+    "correct": 1,
+    "explanation": "Pancreatic adenocarcinoma presents with painless jaundice if in the head, weight loss, new-onset diabetes, and double duct sign (dilated CBD and pancreatic duct) on imaging."
+},
+{
+    "id": 17,
+    "subject": "pathology",
+    "question": "A 25-year-old woman presents with chronic watery diarrhea, abdominal bloating, and weight loss. She has a rash on her elbows and knees. Duodenal biopsy shows villous blunting and increased intraepithelial lymphocytes. What is the most likely diagnosis?",
+    "options": [
+        "Crohn disease",
+        "Ulcerative colitis",
+        "Celiac disease",
+        "Tropical sprue",
+        "Whipple disease"
+    ],
+    "correct": 2,
+    "explanation": "Celiac disease presents with chronic diarrhea, weight loss, and dermatitis herpetiformis. Histology shows villous atrophy, crypt hyperplasia, and increased intraepithelial lymphocytes."
+},
+{
+    "id": 18,
+    "subject": "pathology",
+    "question": "Which of the following histologic findings is most characteristic of Crohn disease?",
+    "options": [
+        "Crypt abscesses",
+        "Transmural inflammation with non-caseating granulomas",
+        "Continuous mucosal inflammation from rectum to cecum",
+        "Ulcerative colitis backwash ileitis",
+        "Pseudopolyps formation"
+    ],
+    "correct": 1,
+    "explanation": "Crohn disease is characterized by transmural inflammation, skip lesions, and non-caseating granulomas. Crypt abscesses are more typical of ulcerative colitis."
+},
+{
+    "id": 19,
+    "subject": "pathology",
+    "question": "A 30-year-old man presents with bloody diarrhea, tenesmus, and lower abdominal pain for 3 weeks. Colonoscopy shows continuous, confluent erythema and ulceration starting at the rectum extending proximally. Biopsy shows crypt abscesses. What is the most likely diagnosis?",
+    "options": [
+        "Crohn disease",
+        "Ulcerative colitis",
+        "Ischemic colitis",
+        "Infectious colitis",
+        "Diverticulitis"
+    ],
+    "correct": 1,
+    "explanation": "Ulcerative colitis typically presents with continuous mucosal inflammation starting at the rectum and extending proximally. Crypt abscesses are a characteristic histologic finding."
+},
+{
+    "id": 20,
+    "subject": "pathology",
+    "question": "A 70-year-old man presents with acute onset of severe left lower quadrant pain, fever, and change in bowel habits. CT shows diverticulosis with localized wall thickening and pericolic fat stranding. What is the most likely diagnosis?",
+    "options": [
+        "Acute appendicitis",
+        "Diverticulitis",
+        "Ischemic colitis",
+        "Colorectal carcinoma",
+        "Cecal volvulus"
+    ],
+    "correct": 1,
+    "explanation": "Diverticulitis occurs when diverticula become inflamed or perforated. LLQ pain is classic for sigmoid diverticulitis. CT is the imaging modality of choice."
+},
+{
+    "id": 21,
+    "subject": "pathology",
+    "question": "Which of the following is the most common site of colorectal carcinoma?",
+    "options": [
+        "Cecum",
+        "Ascending colon",
+        "Transverse colon",
+        "Sigmoid colon and rectum",
+        "Descending colon"
+    ],
+    "correct": 3,
+    "explanation": "The sigmoid colon and rectum are the most common sites for colorectal carcinoma, accounting for approximately 60-70% of cases."
+},
+{
+    "id": 22,
+    "subject": "pathology",
+    "question": "A 55-year-old man undergoes screening colonoscopy. A 2 cm pedunculated polyp is found in the sigmoid colon and removed. Histology shows dysplastic epithelium confined to the mucosa with no invasion through the muscularis mucosae. What is the correct classification of this polyp?",
+    "options": [
+        "Hyperplastic polyp",
+        "Adenoma with low-grade dysplasia",
+        "Adenoma with high-grade dysplasia",
+        "Intramucosal carcinoma",
+        "Invasive adenocarcinoma"
+    ],
+    "correct": 1,
+    "explanation": "Adenomas are dysplastic but non-invasive. High-grade dysplasia shows more severe cytologic atypia. Intramucosal carcinoma invades into lamina propria but not through muscularis mucosae."
+},
+{
+    "id": 23,
+    "subject": "pathology",
+    "question": "A 45-year-old man with a history of alcohol use disorder presents with abdominal pain, nausea, and vomiting for 2 days. On examination, he has a diffusely tender abdomen with guarding. CT shows a dilated small bowel loop with a transition point and a sausage-shaped mass. What is the most likely cause of obstruction?",
+    "options": [
+        "Adhesions",
+        "Hernia",
+        "Intussusception",
+        "Volvulus",
+        "Gallstone ileus"
+    ],
+    "correct": 2,
+    "explanation": "Intussusception occurs when one segment of bowel telescopes into an adjacent segment. It presents with colicky abdominal pain and a sausage-shaped abdominal mass."
+},
+{
+    "id": 24,
+    "subject": "pathology",
+    "question": "A 30-year-old man presents with acute onset of severe colicky abdominal pain, vomiting, and constipation. He has a history of previous abdominal surgery. Abdominal X-ray shows dilated small bowel loops with air-fluid levels. What is the most common cause of small bowel obstruction?",
+    "options": [
+        "Hernia",
+        "Adhesions",
+        "Neoplasm",
+        "Crohn disease",
+        "Gallstone ileus"
+    ],
+    "correct": 1,
+    "explanation": "Adhesions from prior abdominal surgery are the most common cause of small bowel obstruction, accounting for approximately 60-70% of cases."
+},
+{
+    "id": 25,
+    "subject": "pathology",
+    "question": "A 25-year-old man presents with acute diarrhea, abdominal cramps, and low-grade fever after returning from a camping trip. He drank untreated stream water. Stool microscopy shows pear-shaped trophozoites with flagella and a concave ventral disc. What is the most likely organism?",
+    "options": [
+        "Entamoeba histolytica",
+        "Giardia lamblia",
+        "Cryptosporidium parvum",
+        "Cyclospora cayetanensis",
+        "Isospora belli"
+    ],
+    "correct": 1,
+    "explanation": "Giardia lamblia is a flagellated protozoan that causes waterborne diarrheal illness. Trophozoites have a characteristic pear-shaped appearance with a concave ventral disc."
+},
+{
+    "id": 26,
+    "subject": "pathology",
+    "question": "A 35-year-old man from an endemic area presents with bloody diarrhea, abdominal pain, and tenesmus for 2 weeks. Stool microscopy shows trophozoites with ingested red blood cells. What is the most likely diagnosis?",
+    "options": [
+        "Giardiasis",
+        "Amebic colitis",
+        "Cryptosporidiosis",
+        "Cyclosporiasis",
+        "Balantidiasis"
+    ],
+    "correct": 1,
+    "explanation": "Entamoeba histolytica causes amebic colitis. Trophozoites containing ingested RBCs on stool microscopy is a diagnostic feature. Extraintestinal spread can cause liver abscess."
+},
+{
+    "id": 27,
+    "subject": "pathology",
+    "question": "A 28-year-old woman presents with chronic diarrhea, abdominal bloating, and fatigue. She has a history of recurrent sinopulmonary infections. Lab shows very low IgA levels. Which of the following is the most appropriate screening test for celiac disease in this patient?",
+    "options": [
+        "Anti-tissue transglutaminase IgA",
+        "Anti-tissue transglutaminase IgG",
+        "Anti-endomysial IgA",
+        "Anti-deamidated gliadin peptide IgA",
+        "Total IgA level only"
+    ],
+    "correct": 1,
+    "explanation": "In IgA deficiency, IgA-based celiac antibody tests will be falsely negative. IgG-based tests (anti-tTG IgG or DGP IgG) should be used for screening."
+},
+{
+    "id": 28,
+    "subject": "pathology",
+    "question": "Which of the following histologic findings is characteristic of Whipple disease?",
+    "options": [
+        "Non-caseating granulomas",
+        "Crypt abscesses",
+        "Periodic acid-Schiff (PAS)-positive macrophages in lamina propria",
+        "Villous blunting with increased intraepithelial lymphocytes",
+        "Eosinophilic infiltration of muscularis propria"
+    ],
+    "correct": 2,
+    "explanation": "Whipple disease, caused by Tropheryma whipplei, shows PAS-positive macrophages in the lamina propria containing periodic acid-Schiff-positive bacilli."
+},
+{
+    "id": 29,
+    "subject": "pathology",
+    "question": "A 65-year-old woman presents with chronic constipation and rectal bleeding. Colonoscopy shows multiple diverticula in the sigmoid colon without signs of inflammation. What is the most appropriate management for uncomplicated diverticulosis?",
+    "options": [
+        "Elective surgical resection",
+        "High-fiber diet and increased fluid intake",
+        "Empiric antibiotics",
+        "Mesalamine therapy",
+        "Corticosteroids"
+    ],
+    "correct": 1,
+    "explanation": "Uncomplicated diverticulosis is managed with a high-fiber diet to prevent constipation and reduce risk of diverticulitis. Surgery is reserved for complications."
+},
+{
+    "id": 30,
+    "subject": "pathology",
+    "question": "A 70-year-old man presents with acute onset of severe, persistent lower abdominal pain and bloody diarrhea. He has atrial fibrillation but is not on anticoagulation. CT shows circumferential thickening of the descending colon with thumbprinting. What is the most likely diagnosis?",
+    "options": [
+        "Ulcerative colitis",
+        "Crohn disease",
+        "Ischemic colitis",
+        "Infectious colitis",
+        "Colorectal carcinoma"
+    ],
+    "correct": 2,
+    "explanation": "Ischemic colitis occurs due to reduced blood flow, often in elderly patients with cardiovascular risk factors. Thumbprinting on imaging represents mucosal edema and hemorrhage."
+},
+{
+    "id": 31,
+    "subject": "pathology",
+    "question": "A 50-year-old woman presents with a 6-month history of intermittent rectal bleeding. Colonoscopy shows a single 3 cm sessile polyp in the ascending colon. Biopsy reveals villous architecture with high-grade dysplasia. What is the clinical significance of villous histology in colonic adenomas?",
+    "options": [
+        "Higher risk of malignant transformation",
+        "Lower risk of recurrence after polypectomy",
+        "No significant clinical meaning",
+        "Associated with familial adenomatous polyposis",
+        "Typically regresses spontaneously"
+    ],
+    "correct": 0,
+    "explanation": "Villous adenomas have a higher risk of malignant transformation compared to tubular adenomas. Sessile morphology and larger size (>2cm) also increase cancer risk."
+},
+{
+    "id": 32,
+    "subject": "pathology",
+    "question": "Which of the following is the most common cause of viral hepatitis worldwide?",
+    "options": [
+        "Hepatitis A virus",
+        "Hepatitis B virus",
+        "Hepatitis C virus",
+        "Hepatitis D virus",
+        "Hepatitis E virus"
+    ],
+    "correct": 0,
+    "explanation": "Hepatitis A virus is the most common cause of viral hepatitis worldwide, especially in developing countries with poor sanitation. It is transmitted via fecal-oral route."
+},
+{
+    "id": 33,
+    "subject": "pathology",
+    "question": "A 25-year-old pregnant woman in her third trimester presents with acute jaundice, nausea, and vomiting. She recently drank contaminated water during flooding. LFTs show ALT 800 U/L, AST 600 U/L. What is the most concerning feature of hepatitis E infection in this patient?",
+    "options": [
+        "Chronic hepatitis",
+        "High risk of hepatocellular carcinoma",
+        "High mortality rate (fulminant hepatitis) in pregnancy",
+        "Transmission to the fetus causing congenital malformations",
+        "Development of autoimmune hepatitis"
+    ],
+    "correct": 2,
+    "explanation": "Hepatitis E has a high mortality rate (15-25%) in pregnant women, especially in the third trimester, due to increased risk of fulminant hepatic failure."
+},
+{
+    "id": 34,
+    "subject": "pathology",
+    "question": "A 40-year-old man presents with RUQ pain, fever, and tender hepatomegaly. He has a history of diabetes and recent dental extraction. Ultrasound shows a 6 cm cystic lesion with internal debris and thick walls in the right hepatic lobe. What is the most likely diagnosis?",
+    "options": [
+        "Simple hepatic cyst",
+        "Pyogenic liver abscess",
+        "Amebic liver abscess",
+        "Hydatid cyst",
+        "Hepatocellular carcinoma with necrosis"
+    ],
+    "correct": 1,
+    "explanation": "Pyogenic liver abscess is often caused by enteric bacteria (E. coli, Klebsiella) in patients with biliary disease or from hematogenous spread from dental or other sources."
+},
+{
+    "id": 35,
+    "subject": "pathology",
+    "question": "A 30-year-old man presents with progressive dysphagia to both solids and liquids, regurgitation of undigested food, and chest pain. Barium swallow shows a dilated esophagus with a smooth tapering at the gastroesophageal junction (bird beak sign). What is the most likely diagnosis?",
+    "options": [
+        "Esophageal adenocarcinoma",
+        "Squamous cell carcinoma",
+        "Achalasia cardia",
+        "Diffuse esophageal spasm",
+        "Plummer-Vinson syndrome"
+    ],
+    "correct": 2,
+    "explanation": "Achalasia is a motility disorder caused by loss of inhibitory neurons in the myenteric plexus, leading to failure of LES relaxation and absent peristalsis. Bird beak sign on barium swallow is characteristic."
+},
+{
+    "id": 36,
+    "subject": "pathology",
+    "question": "Which of the following is the most common type of gastric carcinoma?",
+    "options": [
+        "Papillary adenocarcinoma",
+        "Tubular adenocarcinoma",
+        "Mucinous adenocarcinoma",
+        "Signet ring cell carcinoma",
+        "Intestinal type adenocarcinoma"
+    ],
+    "correct": 4,
+    "explanation": "Intestinal type adenocarcinoma (Lauren classification) is the most common type of gastric carcinoma, associated with environmental factors and H. pylori infection."
+},
+{
+    "id": 37,
+    "subject": "pathology",
+    "question": "A 55-year-old man with long-standing GERD and Barrett esophagus undergoes surveillance endoscopy. A 1.5 cm nodular area is biopsied. Histology shows dysplastic changes confined to the epithelium without invasion through the basement membrane. What is the appropriate next step?",
+    "options": [
+        "Repeat endoscopy in 5 years",
+        "Endoscopic resection or ablation",
+        "Esophagectomy",
+        "Chemoradiation",
+        "No further follow-up needed"
+    ],
+    "correct": 1,
+    "explanation": "High-grade dysplasia in Barrett esophagus is a premalignant lesion that warrants endoscopic eradication therapy (endoscopic resection or ablation) to prevent progression to adenocarcinoma."
+},
+{
+    "id": 38,
+    "subject": "pathology",
+    "question": "A 20-year-old man presents with jaundice, dark urine, and fatigue. He has no risk factors for viral hepatitis. Labs show unconjugated hyperbilirubinemia (total bilirubin 3.5 mg/dL, direct 0.3 mg/dL) with normal LFTs and CBC. What is the most likely diagnosis?",
+    "options": [
+        "Gilbert syndrome",
+        "Crigler-Najjar syndrome type I",
+        "Crigler-Najjar syndrome type II",
+        "Dubin-Johnson syndrome",
+        "Rotor syndrome"
+    ],
+    "correct": 0,
+    "explanation": "Gilbert syndrome presents with mild unconjugated hyperbilirubinemia in young adults, often with fasting or stress. LFTs are normal, and no treatment is required."
+},
+{
+    "id": 39,
+    "subject": "pathology",
+    "question": "A 5-day-old newborn presents with severe jaundice and kernicterus. Genetic testing shows complete absence of UGT1A1 enzyme activity. What is the most likely diagnosis and what is the definitive treatment?",
+    "options": [
+        "Gilbert syndrome; phototherapy",
+        "Crigler-Najjar syndrome type I; liver transplantation",
+        "Crigler-Najjar syndrome type II; phenobarbital",
+        "Dubin-Johnson syndrome; no treatment needed",
+        "Rotor syndrome; exchange transfusion"
+    ],
+    "correct": 1,
+    "explanation": "Crigler-Najjar type I has no UGT1A1 activity, presents with severe unconjugated hyperbilirubinemia in neonates, and is unresponsive to phenobarbital. Liver transplantation is definitive."
+},
+{
+    "id": 40,
+    "subject": "pathology",
+    "question": "A 25-year-old man presents with lifelong conjugated hyperbilirubinemia. He is asymptomatic with otherwise normal LFTs. Liver biopsy shows black pigmentation of hepatocytes. What is the most likely diagnosis?",
+    "options": [
+        "Gilbert syndrome",
+        "Crigler-Najjar syndrome",
+        "Dubin-Johnson syndrome",
+        "Rotor syndrome",
+        "Progressive familial intrahepatic cholestasis"
+    ],
+    "correct": 2,
+    "explanation": "Dubin-Johnson syndrome presents with conjugated hyperbilirubinemia and black liver on gross examination due to accumulation of melanin-like pigment. It is benign."
+},
+{
+    "id": 41,
+    "subject": "pathology",
+    "question": "A 60-year-old woman presents with jaundice, pruritus, and right upper quadrant pain. ERCP shows multiple intrahepatic and extrahepatic bile duct strictures with beading appearance. She has a history of ulcerative colitis. What is the most likely diagnosis?",
+    "options": [
+        "Primary biliary cholangitis",
+        "Primary sclerosing cholangitis",
+        "Cholangiocarcinoma",
+        "Choledocholithiasis",
+        "Mirizzi syndrome"
+    ],
+    "correct": 1,
+    "explanation": "Primary sclerosing cholangitis (PSC) is strongly associated with ulcerative colitis. ERCP shows multifocal bile duct strictures and dilations (beaded appearance). PSC increases risk of cholangiocarcinoma."
+},
+
+
+
+// ============================================================
+// PHARMACOLOGY MCQs (16 questions)
+// GIT & Hepatobiliary-II Module - Block-K
+// Mix of Scenario (50%) and Theory (50%)
+// Correct answers: A=3, B=3, C=4, D=3, E=3
+// ============================================================
+
+{
+    "id": 42,
+    "subject": "pharmacology",
+    "question": "A 28-year-old woman undergoing chemotherapy for breast cancer develops severe nausea and vomiting refractory to ondansetron. The oncologist adds aprepitant to her anti-emetic regimen. Which of the following best describes the mechanism of action of aprepitant?",
+    "options": [
+        "5-HT3 receptor antagonist",
+        "D2 receptor antagonist",
+        "NK1 receptor antagonist",
+        "H1 receptor antagonist",
+        "M1 receptor antagonist"
+    ],
+    "correct": 2,
+    "explanation": "Aprepitant is a neurokinin-1 (NK1) receptor antagonist that blocks substance P in the vomiting center and chemoreceptor trigger zone, used for delayed CINV."
+},
+{
+    "id": 43,
+    "subject": "pharmacology",
+    "question": "A 45-year-old man with motion sickness is planning a cruise. He asks for a medication that can be applied as a transdermal patch. Which of the following anti-emetic drugs is available as a transdermal patch for prevention of motion sickness?",
+    "options": [
+        "Ondansetron",
+        "Metoclopramide",
+        "Scopolamine",
+        "Prochlorperazine",
+        "Dimenhydrinate"
+    ],
+    "correct": 2,
+    "explanation": "Scopolamine is an anticholinergic drug available as a transdermal patch for prevention of motion sickness. It blocks M1 receptors in the vestibular system."
+},
+{
+    "id": 44,
+    "subject": "pharmacology",
+    "question": "A 60-year-old man with Parkinson's disease is prescribed metoclopramide for gastroparesis. Within 24 hours, he develops severe rigidity and worsening of his parkinsonian symptoms. Which of the following explains this drug interaction?",
+    "options": [
+        "Metoclopramide inhibits COMT, increasing levodopa metabolism",
+        "Metoclopramide is a D2 receptor antagonist that crosses the BBB",
+        "Metoclopramide causes serotonin syndrome when combined with selegiline",
+        "Metoclopramide increases levodopa absorption leading to toxicity",
+        "Metoclopramide causes anticholinergic effects worsening Parkinson's"
+    ],
+    "correct": 1,
+    "explanation": "Metoclopramide is a D2 receptor antagonist that crosses the blood-brain barrier and can worsen Parkinson's disease by blocking dopamine receptors in the basal ganglia."
+},
+{
+    "id": 45,
+    "subject": "pharmacology",
+    "question": "A 35-year-old pregnant woman at 10 weeks gestation presents with hyperemesis gravidarum. Which of the following anti-emetic drugs is considered safe and first-line for nausea and vomiting of pregnancy?",
+    "options": [
+        "Ondansetron",
+        "Metoclopramide",
+        "Doxylamine plus pyridoxine (vitamin B6)",
+        "Prochlorperazine",
+        "Aprepitant"
+    ],
+    "correct": 2,
+    "explanation": "Doxylamine (antihistamine) plus pyridoxine (vitamin B6) is FDA-approved and first-line for nausea and vomiting of pregnancy. It is safe and effective."
+},
+{
+    "id": 46,
+    "subject": "pharmacology",
+    "question": "A 50-year-old man with cirrhosis and esophageal varices presents with an acute variceal bleed. Which of the following drugs is most commonly used as an adjunct to endoscopic therapy to reduce portal pressure and control bleeding?",
+    "options": [
+        "Propranolol",
+        "Octreotide",
+        "Vasopressin",
+        "Terlipressin",
+        "Nitroglycerin"
+    ],
+    "correct": 1,
+    "explanation": "Octreotide (somatostatin analogue) is used as an adjunct to endoscopic therapy for acute variceal bleeding. It reduces splanchnic blood flow and portal pressure."
+},
+{
+    "id": 47,
+    "subject": "pharmacology",
+    "question": "A 55-year-old man with peptic ulcer disease is prescribed omeprazole. He also takes clopidogrel for a recent coronary stent. Which of the following is a concern with concomitant use of omeprazole and clopidogrel?",
+    "options": [
+        "Increased risk of GI bleeding",
+        "Reduced antiplatelet effect of clopidogrel due to CYP2C19 inhibition",
+        "Increased risk of QT prolongation",
+        "Increased risk of nephrotoxicity",
+        "Reduced absorption of omeprazole"
+    ],
+    "correct": 1,
+    "explanation": "Omeprazole inhibits CYP2C19, the enzyme that converts clopidogrel to its active metabolite, potentially reducing its antiplatelet effect. Pantoprazole has less interaction."
+},
+{
+    "id": 48,
+    "subject": "pharmacology",
+    "question": "Which of the following is the most appropriate timing for administration of proton pump inhibitors (PPIs) for maximum efficacy in suppressing gastric acid?",
+    "options": [
+        "At bedtime",
+        "With meals",
+        "30-60 minutes before a meal",
+        "On an empty stomach at any time",
+        "Immediately after meals"
+    ],
+    "correct": 2,
+    "explanation": "PPIs are most effective when taken 30-60 minutes before a meal because they inhibit actively pumping proton pumps, which are stimulated by food intake."
+},
+{
+    "id": 49,
+    "subject": "pharmacology",
+    "question": "A 40-year-old woman with frequent heartburn is prescribed an antacid. She also takes tetracycline for acne. Which of the following drug interactions should the patient be counseled about?",
+    "options": [
+        "Increased risk of QT prolongation",
+        "Decreased absorption of tetracycline due to chelation",
+        "Increased risk of nephrotoxicity",
+        "Increased risk of hepatotoxicity",
+        "Decreased efficacy of the antacid"
+    ],
+    "correct": 1,
+    "explanation": "Antacids containing aluminum, magnesium, or calcium can chelate tetracyclines, reducing their absorption. They should be taken at least 2 hours apart."
+},
+{
+    "id": 50,
+    "subject": "pharmacology",
+    "question": "A 45-year-old man with peptic ulcer disease is diagnosed with Helicobacter pylori infection. Which of the following is a standard first-line triple therapy regimen for H. pylori eradication?",
+    "options": [
+        "Amoxicillin, clarithromycin, and omeprazole",
+        "Metronidazole, tetracycline, and bismuth subsalicylate",
+        "Ciprofloxacin, metronidazole, and pantoprazole",
+        "Vancomycin, clarithromycin, and lansoprazole",
+        "Rifampin, amoxicillin, and esomeprazole"
+    ],
+    "correct": 0,
+    "explanation": "Standard triple therapy for H. pylori consists of a PPI (omeprazole), amoxicillin, and clarithromycin for 14 days. Quadruple therapy is used for resistant cases."
+},
+{
+    "id": 51,
+    "subject": "pharmacology",
+    "question": "A 30-year-old woman presents with acute watery diarrhea after traveling to Mexico. She has no fever or bloody stools. Which of the following is the most appropriate initial management?",
+    "options": [
+        "Oral ciprofloxacin",
+        "Oral metronidazole",
+        "Oral rehydration and loperamide for symptom relief",
+        "Intravenous fluids and hospitalization",
+        "Oral vancomycin"
+    ],
+    "correct": 2,
+    "explanation": "For mild to moderate acute watery diarrhea without red flags (fever, bloody stools, severe dehydration), oral rehydration and symptomatic treatment with loperamide is appropriate."
+},
+{
+    "id": 52,
+    "subject": "pharmacology",
+    "question": "A 65-year-old patient with chronic constipation has failed lifestyle modifications. Which of the following laxatives works by osmotic retention of water in the intestinal lumen and is also used to lower ammonia in hepatic encephalopathy?",
+    "options": [
+        "Bisacodyl",
+        "Docusate sodium",
+        "Lactulose",
+        "Polyethylene glycol",
+        "Senna"
+    ],
+    "correct": 2,
+    "explanation": "Lactulose is an osmotic laxative that also reduces ammonia absorption in hepatic encephalopathy by acidifying the colon and converting NH3 to NH4+."
+},
+{
+    "id": 53,
+    "subject": "pharmacology",
+    "question": "A 25-year-old man is diagnosed with amebic liver abscess. Which of the following is the drug of choice for invasive amebiasis?",
+    "options": [
+        "Metronidazole followed by a luminal agent (paromomycin)",
+        "Chloroquine alone",
+        "Diloxanide furoate alone",
+        "Iodoquinol alone",
+        "Albendazole alone"
+    ],
+    "correct": 0,
+    "explanation": "Metronidazole or tinidazole is used for invasive amebiasis (liver abscess or dysentery), followed by a luminal agent (paromomycin or iodoquinol) to eradicate cysts."
+},
+{
+    "id": 54,
+    "subject": "pharmacology",
+    "question": "A 10-year-old child is diagnosed with pinworm (Enterobius vermicularis) infection. Which of the following anti-helminthic drugs is most appropriate for treatment of this infection?",
+    "options": [
+        "Praziquantel",
+        "Ivermectin",
+        "Albendazole or mebendazole",
+        "Niclosamide",
+        "Diethylcarbamazine"
+    ],
+    "correct": 2,
+    "explanation": "Albendazole or mebendazole is first-line for Enterobius vermicularis (pinworm). A single dose is often effective, but repeat dose after 2 weeks is recommended."
+},
+{
+    "id": 55,
+    "subject": "pharmacology",
+    "question": "A 35-year-old woman with newly diagnosed chronic hepatitis B has HBV DNA >20,000 IU/mL and ALT 120 U/L. Which of the following oral antiviral agents is first-line for chronic hepatitis B?",
+    "options": [
+        "Ribavirin",
+        "Interferon-alpha",
+        "Entecavir or tenofovir",
+        "Lamivudine",
+        "Sofosbuvir"
+    ],
+    "correct": 2,
+    "explanation": "Entecavir and tenofovir are first-line oral antivirals for chronic hepatitis B due to high potency and low risk of resistance. Lamivudine has high resistance rates."
+},
+{
+    "id": 56,
+    "subject": "pharmacology",
+    "question": "A 55-year-old woman with chronic hepatitis C genotype 1 is being treated with direct-acting antivirals. Which of the following is a common adverse effect of sofosbuvir-based regimens?",
+    "options": [
+        "Nephrotoxicity",
+        "Cardiotoxicity",
+        "Fatigue and headache",
+        "Bone marrow suppression",
+        "Peripheral neuropathy"
+    ],
+    "correct": 2,
+    "explanation": "Sofosbuvir-based DAA regimens are generally well-tolerated. Common adverse effects include fatigue, headache, and nausea. Serious adverse effects are rare."
+},
+{
+    "id": 57,
+    "subject": "pharmacology",
+    "question": "A 30-year-old man presents with acute acetaminophen overdose. He took 15 grams 6 hours ago. Which of the following is the specific antidote for acetaminophen toxicity and what is the mechanism of action?",
+    "options": [
+        "Activated charcoal; adsorption of drug",
+        "N-acetylcysteine; replenishes glutathione stores",
+        "Flumazenil; GABA receptor antagonist",
+        "Naloxone; opioid receptor antagonist",
+        "Vitamin K; replenishes clotting factors"
+    ],
+    "correct": 1,
+    "explanation": "N-acetylcysteine (NAC) is the specific antidote for acetaminophen overdose. It replenishes glutathione stores and detoxifies the toxic metabolite NAPQI."
+},
+
+
+
+// ============================================================
+// FORENSIC MEDICINE MCQs (16 questions)
+// GIT & Hepatobiliary-II Module - Block-K
+// Mix of Scenario (50%) and Theory (50%)
+// Correct answers: A=3, B=3, C=4, D=3, E=3
+// ============================================================
+
+{
+    "id": 58,
+    "subject": "forensic",
+    "question": "A 30-year-old man is brought to the emergency department after ingesting a unknown clear liquid from a bottle in his garage. He is confused, tachypneic with deep breathing, and has blurred vision. Fundoscopy reveals hyperemic optic discs. Which of the following is the most likely poison and the specific antidote?",
+    "options": [
+        "Ethylene glycol; fomepizole",
+        "Isopropyl alcohol; hemodialysis",
+        "Methyl alcohol; fomepizole or ethanol",
+        "Ethyl alcohol; thiamine",
+        "Paracetamol; N-acetylcysteine"
+    ],
+    "correct": 2,
+    "explanation": "Methyl alcohol (methanol) poisoning causes metabolic acidosis, visual disturbances (optic neuritis), and is treated with fomepizole or ethanol to inhibit alcohol dehydrogenase."
+},
+{
+    "id": 59,
+    "subject": "forensic",
+    "question": "A 45-year-old factory worker accidentally spills a strong acid on his forearm. He immediately develops severe burning pain, and the skin shows a yellowish-brown discoloration with a soft, moist, necrotic area. Which of the following is the most characteristic feature of an acid burn compared to an alkali burn?",
+    "options": [
+        "Deep penetrating injury with liquefaction necrosis",
+        "Superficial injury with coagulation necrosis and eschar formation",
+        "Delayed onset of pain and tissue damage",
+        "Saponification of subcutaneous fat",
+        "Extensive tissue destruction with poor demarcation"
+    ],
+    "correct": 1,
+    "explanation": "Acids cause coagulation necrosis with eschar formation (protein denaturation), while alkalis cause liquefaction necrosis that penetrates deeper into tissues."
+},
+{
+    "id": 60,
+    "subject": "forensic",
+    "question": "A 25-year-old woman is brought to the hospital after ingesting toilet cleaner containing hydrochloric acid. On examination, she has perioral burns, drooling, and stridor. Which of the following is the most appropriate immediate management?",
+    "options": [
+        "Induce vomiting with syrup of ipecac",
+        "Administer activated charcoal",
+        "Administer milk or water as a diluent and evaluate airway",
+        "Perform gastric lavage with saline",
+        "Administer sodium bicarbonate orally"
+    ],
+    "correct": 2,
+    "explanation": "For caustic ingestion, do not induce vomiting. Immediate airway assessment is critical. Dilution with milk or water may be given if there are no signs of perforation."
+},
+{
+    "id": 61,
+    "subject": "forensic",
+    "question": "A 50-year-old man is found dead in his garage. At autopsy, the stomach contents smell of bitter almonds. The mucosa is hemorrhagic and congested. The blood is cherry-red. Which of the following is the most likely poison?",
+    "options": [
+        "Carbon monoxide",
+        "Cyanide",
+        "Arsenic",
+        "Organophosphate",
+        "Strychnine"
+    ],
+    "correct": 1,
+    "explanation": "Cyanide poisoning causes bitter almond odor (but 40% cannot smell it), cherry-red blood (due to inability to use oxygen), and hemorrhagic gastritis."
+},
+{
+    "id": 62,
+    "subject": "forensic",
+    "question": "A 35-year-old farmer presents with excessive salivation, lacrimation, urination, diarrhea, vomiting, and muscle fasciculations after spraying pesticides in a poorly ventilated field. His pupils are pinpoint. Which of the following is the most likely diagnosis and specific antidote?",
+    "options": [
+        "Carbamate poisoning; pralidoxime and atropine",
+        "Organophosphate poisoning; pralidoxime and atropine",
+        "Carbamate poisoning; only atropine",
+        "Organophosphate poisoning; only pralidoxime",
+        "Organochlorine poisoning; diazepam"
+    ],
+    "correct": 1,
+    "explanation": "Organophosphate poisoning causes cholinergic excess (SLUDGE syndrome, miosis). Treatment includes atropine (muscarinic antagonist) and pralidoxime (reactivates AChE)."
+},
+{
+    "id": 63,
+    "subject": "forensic",
+    "question": "A 28-year-old man presents with severe muscle spasms, rigid opisthotonos, and risus sardonicus after ingesting a rat poison. He is fully conscious and oriented between spasms, which are triggered by minimal stimuli. Which of the following is the most likely poison?",
+    "options": [
+        "Strychnine",
+        "Tetrodotoxin",
+        "Botulinum toxin",
+        "Tetanus toxin",
+        "Lead"
+    ],
+    "correct": 0,
+    "explanation": "Strychnine poisoning causes painful muscle spasms (opisthotonos), risus sardonicus, and preserved consciousness due to glycine receptor antagonism in the spinal cord."
+},
+{
+    "id": 64,
+    "subject": "forensic",
+    "question": "A 20-year-old college student is found unconscious with a syringe nearby. He has pinpoint pupils (1 mm), respiratory rate of 6 breaths per minute, and cyanosis. Which of the following is the most appropriate immediate intervention?",
+    "options": [
+        "Flumazenil intravenously",
+        "Naloxone intravenously",
+        "N-acetylcysteine orally",
+        "Activated charcoal orally",
+        "Sodium bicarbonate intravenously"
+    ],
+    "correct": 1,
+    "explanation": "Opioid overdose presents with respiratory depression, pinpoint pupils, and coma. Naloxone is a specific mu-opioid receptor antagonist that rapidly reverses these effects."
+},
+{
+    "id": 65,
+    "subject": "forensic",
+    "question": "A 55-year-old man is brought to the emergency department after accidentally ingesting a mushroom while foraging. He developed severe vomiting, abdominal pain, and diarrhea 6 hours after ingestion. Labs show AST 5000 U/L, ALT 7000 U/L, and INR 3.5. Which of the following is the most likely mushroom species and its toxin?",
+    "options": [
+        "Amanita muscaria; ibotenic acid",
+        "Amanita phalloides; amatoxin (alpha-amanitin)",
+        "Psilocybe cubensis; psilocybin",
+        "Gyromitra esculenta; gyromitrin",
+        "Clitocybe dealbata; muscarine"
+    ],
+    "correct": 1,
+    "explanation": "Amanita phalloides (death cap) contains amatoxin (alpha-amanitin), which inhibits RNA polymerase causing delayed hepatotoxicity and liver failure."
+},
+{
+    "id": 66,
+    "subject": "forensic",
+    "question": "Which of the following is the correct fatal dose and period for potassium cyanide in an adult?",
+    "options": [
+        "1-2 grams; 1-2 hours",
+        "200-300 mg; 5-10 minutes",
+        "10-20 grams; 24 hours",
+        "50-100 mg; 30-60 minutes",
+        "500 mg; 2-4 hours"
+    ],
+    "correct": 1,
+    "explanation": "The fatal dose of potassium cyanide is approximately 200-300 mg (2-3 mg/kg). Death occurs within 5-10 minutes due to histotoxic hypoxia."
+},
+{
+    "id": 67,
+    "subject": "forensic",
+    "question": "A 40-year-old woman presents with chronic abdominal pain, constipation, peripheral neuropathy, and blue-black line on her gums. She has a history of using traditional cosmetics. Which of the following is the most likely chronic heavy metal poisoning?",
+    "options": [
+        "Lead poisoning (plumbism)",
+        "Arsenic poisoning",
+        "Mercury poisoning",
+        "Cadmium poisoning",
+        "Thallium poisoning"
+    ],
+    "correct": 0,
+    "explanation": "Chronic lead poisoning causes abdominal colic, constipation, peripheral neuropathy (wrist/foot drop), and lead line (blue-black discoloration) on gingival margins."
+},
+{
+    "id": 68,
+    "subject": "forensic",
+    "question": "A 35-year-old man presents with nausea, vomiting, rice-water stools, and hypotension. He has a history of drinking illicit liquor. What is the most likely poison and characteristic postmortem finding?",
+    "options": [
+        "Methanol; optic atrophy",
+        "Ethanol; fatty liver",
+        "Arsenic; hyperkeratosis of palms and soles",
+        "Copper; Kayser-Fleischer rings",
+        "Organophosphate; pulmonary edema"
+    ],
+    "correct": 0,
+    "explanation": "Methanol poisoning causes metabolic acidosis, visual disturbances, and optic disc hyperemia progressing to optic atrophy on postmortem examination."
+},
+{
+    "id": 69,
+    "subject": "forensic",
+    "question": "A 25-year-old woman ingests a large amount of acetaminophen with suicidal intent. She presents 3 hours later. Which of the following is the most appropriate immediate management before measuring the acetaminophen level?",
+    "options": [
+        "Administer N-acetylcysteine immediately",
+        "Administer activated charcoal and wait for level",
+        "Perform gastric lavage and observe",
+        "Administer vitamin K",
+        "Administer fomepizole"
+    ],
+    "correct": 1,
+    "explanation": "Activated charcoal is effective within 1-4 hours of ingestion. N-acetylcysteine is given based on acetaminophen level plotted on the Rumack-Matthew nomogram."
+},
+{
+    "id": 70,
+    "subject": "forensic",
+    "question": "Which of the following is the characteristic postmortem finding in a case of phosphorus poisoning?",
+    "options": [
+        "Cherry-red lividity",
+        "Brownish discoloration of blood",
+        "Garlic-like odor and phosphorescence of stomach contents",
+        "Bitter almond odor",
+        "Greenish discoloration of liver"
+    ],
+    "correct": 2,
+    "explanation": "Phosphorus poisoning (yellow phosphorus) causes a garlicky odor of gastric contents and vomitus. In the dark, the stomach contents may show phosphorescence."
+},
+{
+    "id": 71,
+    "subject": "forensic",
+    "question": "A 30-year-old man is bitten by a krait while sleeping on the floor. Within an hour, he develops ptosis, dysphagia, and progressive descending flaccid paralysis. There is minimal local swelling at the bite site. Which of the following is the most appropriate treatment?",
+    "options": [
+        "Polyvalent anti-snake venom and supportive care",
+        "Monovalent anti-venom for neurotoxic snake",
+        "Tetanus toxoid and antibiotics only",
+        "Neostigmine and atropine trial",
+        "Wound debridement and fasciotomy"
+    ],
+    "correct": 0,
+    "explanation": "Neurotoxic envenomation from elapid snakes (krait, cobra) requires polyvalent anti-snake venom. Neostigmine may be tried but is not a substitute for anti-venom."
+},
+{
+    "id": 72,
+    "subject": "forensic",
+    "question": "Which of the following is the characteristic feature of acute arsenic poisoning?",
+    "options": [
+        "Cabbage-like odor of breath",
+        "Rice-water stools and peripheral neuropathy",
+        "Pinpoint pupils and respiratory depression",
+        "Metallic taste and garlicky odor of breath",
+        "Cherry-red skin and cherry-red lividity"
+    ],
+    "correct": 3,
+    "explanation": "Acute arsenic poisoning causes metallic or garlicky taste, garlicky odor of breath and stools, rice-water diarrhea (like cholera), and delayed peripheral neuropathy."
+},
+{
+    "id": 73,
+    "subject": "forensic",
+    "question": "A 60-year-old man is found dead. At autopsy, the stomach mucosa is corrugated and leathery with a shriveled appearance. The stomach contains a dark brown fluid. Which of the following is the most likely poison ingested?",
+    "options": [
+        "Hydrochloric acid",
+        "Sulfuric acid",
+        "Nitric acid",
+        "Carbolic acid (phenol)",
+        "Oxalic acid"
+    ],
+    "correct": 3,
+    "explanation": "Carbolic acid (phenol) causes coagulation necrosis with a leathery, shriveled appearance of the gastric mucosa. It has a characteristic phenolic odor."
+},
+
+
+// ============================================================
+// COMMUNITY MEDICINE MCQs (18 questions)
+// GIT & Hepatobiliary-II Module - Block-K
+// Mix of Scenario (50%) and Theory (50%)
+// Correct answers: A=4, B=4, C=4, D=3, E=3
+// ============================================================
+
+{
+    "id": 74,
+    "subject": "community",
+    "question": "A district health officer is planning to reorganize the primary healthcare system according to WHO guidelines. Which of the following is the correct definition of Primary Health Care (PHC) according to the Alma-Ata Declaration of 1978?",
+    "options": [
+        "Tertiary care provided in specialized hospitals",
+        "Essential health care based on practical, scientifically sound methods made universally accessible",
+        "Private sector healthcare services for paying patients",
+        "Curative services provided only in urban areas",
+        "Specialized care provided only by medical specialists"
+    ],
+    "correct": 1,
+    "explanation": "PHC is essential healthcare accessible to all individuals and families in the community at an affordable cost, with their full participation, as declared at Alma-Ata 1978."
+},
+{
+    "id": 75,
+    "subject": "community",
+    "question": "A public health official is evaluating Pakistan's healthcare system. According to the WHO health system framework, which of the following is a core building block of a health system?",
+    "options": [
+        "Private insurance companies only",
+        "Service delivery, health workforce, information, medical products, financing, and leadership",
+        "Hospital beds per capita only",
+        "Number of doctors per 1000 population only",
+        "Annual government budget allocation only"
+    ],
+    "correct": 1,
+    "explanation": "WHO health system framework has six building blocks: service delivery, health workforce, health information systems, access to essential medicines, financing, and leadership/governance."
+},
+{
+    "id": 76,
+    "subject": "community",
+    "question": "A community physician is planning a health education program for a rural village about hand hygiene to prevent diarrheal diseases. According to the principles of health education, which of the following is most likely to ensure the effectiveness of the program?",
+    "options": [
+        "Using medical jargon to establish authority",
+        "Giving a single lecture without follow-up",
+        "Involving community members in planning and using locally relevant examples",
+        "Distributing pamphlets only",
+        "Focusing only on children without involving adults"
+    ],
+    "correct": 2,
+    "explanation": "Effective health education requires community participation, credibility, interest, feedback, motivation, and reinforcement using locally relevant examples and language."
+},
+{
+    "id": 77,
+    "subject": "community",
+    "question": "A health manager is conducting a situational analysis before planning a new district hospital. Which of the following is the correct sequence of steps in the health planning cycle?",
+    "options": [
+        "Implementation → Evaluation → Analysis → Goal setting",
+        "Goal setting → Implementation → Evaluation → Analysis",
+        "Analysis → Goal setting → Implementation → Evaluation",
+        "Evaluation → Goal setting → Analysis → Implementation",
+        "Implementation → Goal setting → Analysis → Evaluation"
+    ],
+    "correct": 2,
+    "explanation": "The health planning cycle consists of: 1) Situational analysis, 2) Setting goals and objectives, 3) Implementation, and 4) Evaluation."
+},
+{
+    "id": 78,
+    "subject": "community",
+    "question": "A district health officer is reviewing the Millennium Development Goals (MDGs) which expired in 2015. Which of the following was a health-related MDG target?",
+    "options": [
+        "Universal access to antiretroviral therapy for HIV",
+        "Reduce child mortality and improve maternal health",
+        "Global elimination of all communicable diseases",
+        "Universal health coverage by 2015",
+        "Eradication of all vaccine-preventable diseases"
+    ],
+    "correct": 1,
+    "explanation": "Health-related MDGs included: reduce child mortality (MDG 4), improve maternal health (MDG 5), and combat HIV/AIDS, malaria, and other diseases (MDG 6)."
+},
+{
+    "id": 79,
+    "subject": "community",
+    "question": "A medical officer is asked to implement the Sustainable Development Goals (SDGs) at the district level. Which of the following is a health-specific SDG target for 2030?",
+    "options": [
+        "Eradicate all infectious diseases worldwide",
+        "Achieve universal health coverage (UHC) including financial risk protection",
+        "Increase hospital beds to 10 per 1000 population",
+        "Eliminate all non-communicable diseases",
+        "Reduce population growth rate to zero"
+    ],
+    "correct": 1,
+    "explanation": "SDG 3 (Good Health and Well-being) includes target 3.8: Achieve universal health coverage (UHC), including financial risk protection, access to quality essential health services."
+},
+{
+    "id": 80,
+    "subject": "community",
+    "question": "A health information officer is setting up a Health Management Information System (HMIS) in a rural district. Which of the following is a key component of HMIS?",
+    "options": [
+        "Only birth and death registration",
+        "Data collection, processing, analysis, and dissemination for decision-making",
+        "Annual hospital budget reports only",
+        "Patient satisfaction surveys only",
+        "Doctor-to-patient ratio records only"
+    ],
+    "correct": 1,
+    "explanation": "HMIS involves systematic collection, storage, processing, analysis, and transmission of health information to support planning, management, and decision-making."
+},
+{
+    "id": 81,
+    "subject": "community",
+    "question": "A community health survey in a village finds that 50 out of 500 children under 5 years have diarrhea in the past 2 weeks. What is the prevalence of diarrhea in this population?",
+    "options": [
+        "5%",
+        "10%",
+        "15%",
+        "20%",
+        "25%"
+    ],
+    "correct": 1,
+    "explanation": "Prevalence = (Number of cases / Total population) × 100 = (50/500) × 100 = 10%."
+},
+{
+    "id": 82,
+    "subject": "community",
+    "question": "A public health researcher is comparing the effectiveness of two health education methods for promoting breastfeeding. Which of the following study designs provides the highest level of evidence?",
+    "options": [
+        "Case-control study",
+        "Cross-sectional study",
+        "Cohort study",
+        "Randomized controlled trial (RCT)",
+        "Case series"
+    ],
+    "correct": 3,
+    "explanation": "Randomized controlled trials (RCTs) provide the highest level of evidence for intervention effectiveness because they minimize bias through randomization."
+},
+{
+    "id": 83,
+    "subject": "community",
+    "question": "A 5-year-old child presents with acute watery diarrhea and signs of moderate dehydration in a primary health center in a developing country. According to WHO guidelines, which of the following is the most appropriate treatment?",
+    "options": [
+        "Intravenous fluids in the hospital",
+        "Oral rehydration solution (ORS) 75 mL/kg over 4 hours",
+        "Antibiotics empirically",
+        "Anti-diarrheal medications",
+        "Clear fluids (water, tea, soup) only"
+    ],
+    "correct": 1,
+    "explanation": "WHO guidelines for moderate dehydration (5-10% loss) recommend 75 mL/kg of ORS given over 4 hours with frequent small sips. IV fluids are for severe dehydration."
+},
+{
+    "id": 84,
+    "subject": "community",
+    "question": "A community physician is planning a program to control intestinal worm infestations in a village with poor sanitation. Which of the following is the most effective long-term preventive strategy?",
+    "options": [
+        "Mass deworming every 6 months",
+        "Improving sanitation and access to clean water",
+        "Health education about hand washing only",
+        "Wearing shoes at all times only",
+        "Boiling drinking water only"
+    ],
+    "correct": 1,
+    "explanation": "Long-term control of helminth infections requires improved sanitation (latrines), access to clean water, and health education. Mass deworming treats existing cases but does not prevent reinfection."
+},
+{
+    "id": 85,
+    "subject": "community",
+    "question": "A patient with jaundice is diagnosed with hepatitis A. Which of the following public health measures is most important to prevent further spread of infection in the community?",
+    "options": [
+        "Isolation of the patient in hospital for 2 weeks",
+        "Disinfection of the patient's blood-contaminated items",
+        "Health education about hand washing and safe food handling",
+        "Vaccination of all household contacts with hepatitis B vaccine",
+        "Testing all family members for HBsAg"
+    ],
+    "correct": 2,
+    "explanation": "Hepatitis A is transmitted fecal-orally. Prevention focuses on hand washing, safe food handling, sanitation, and vaccination of susceptible contacts. Blood precautions are irrelevant."
+},
+{
+    "id": 86,
+    "subject": "community",
+    "question": "A health economist is evaluating the cost of a new tuberculosis treatment program. The program costs $10,000 and saves 5 lives. Which of the following terms best describes the cost per life saved?",
+    "options": [
+        "Cost-minimization analysis",
+        "Cost-effectiveness analysis",
+        "Cost-benefit analysis",
+        "Cost-utility analysis",
+        "Budget impact analysis"
+    ],
+    "correct": 1,
+    "explanation": "Cost-effectiveness analysis compares costs to health outcomes measured in natural units (e.g., cost per life saved, cost per case prevented)."
+},
+{
+    "id": 87,
+    "subject": "community",
+    "question": "A district health manager is reviewing the health policy of Pakistan. According to the National Health Policy, which of the following is a priority area?",
+    "options": [
+        "Curative care only in urban centers",
+        "Private sector regulation and preventive services",
+        "Exclusive focus on tertiary care hospitals",
+        "Only infectious disease control",
+        "Only non-communicable disease management"
+    ],
+    "correct": 1,
+    "explanation": "The National Health Vision 2016-2025 focuses on universal health coverage, preventive services, primary healthcare, regulation of private sector, and addressing both communicable and non-communicable diseases."
+},
+{
+    "id": 88,
+    "subject": "community",
+    "question": "A health educator is using the Health Belief Model to design an intervention to promote hepatitis B vaccination. Which of the following components of the model refers to the individual's belief that they can successfully take the recommended action?",
+    "options": [
+        "Perceived susceptibility",
+        "Perceived severity",
+        "Perceived benefits",
+        "Perceived barriers",
+        "Self-efficacy"
+    ],
+    "correct": 4,
+    "explanation": "Self-efficacy is the belief in one's ability to successfully perform the health behavior (e.g., getting vaccinated). It was added to the Health Belief Model later."
+},
+{
+    "id": 89,
+    "subject": "community",
+    "question": "During an outbreak investigation of food poisoning at a wedding, an epidemiologist creates a graph showing the number of cases by time of symptom onset. The graph shows a sharp peak with a rapid decline. Which type of outbreak does this epidemic curve suggest?",
+    "options": [
+        "Propagated outbreak",
+        "Continuous common source outbreak",
+        "Point source outbreak",
+        "Intermittent common source outbreak",
+        "Mixed outbreak"
+    ],
+    "correct": 2,
+    "explanation": "A point source outbreak shows a sharp, unimodal peak with rapid decline, indicating all cases were exposed to a common source at a single point in time."
+},
+{
+    "id": 90,
+    "subject": "community",
+    "question": "A community physician is planning a health education campaign about safe food handling to prevent foodborne illnesses. Which of the following is a key principle of the WHO 'Five Keys to Safer Food'?",
+    "options": [
+        "Wash fruits and vegetables with detergent",
+        "Keep food at room temperature for 2 hours before refrigerating",
+        "Use separate cutting boards for raw meat and cooked food",
+        "Reheat leftovers only once",
+        "Use the same knife for all ingredients to save time"
+    ],
+    "correct": 2,
+    "explanation": "WHO Five Keys to Safer Food: 1) Keep clean, 2) Separate raw and cooked, 3) Cook thoroughly, 4) Keep food at safe temperatures, 5) Use safe water and raw materials."
+},
+{
+    "id": 91,
+    "subject": "community",
+    "question": "A researcher wants to estimate the prevalence of hepatitis C in a city with 1 million population. He randomly selects 1000 individuals from each of the 5 administrative zones of the city. Which sampling method is being used?",
+    "options": [
+        "Simple random sampling",
+        "Stratified random sampling",
+        "Systematic sampling",
+        "Cluster sampling",
+        "Convenience sampling"
+    ],
+    "correct": 1,
+    "explanation": "Stratified random sampling divides the population into homogeneous subgroups (strata) and then randomly samples from each stratum. Here, zones are strata."
+}
+,
+
+
+
+
+// ============================================================
+// MEDICINE MCQs (11 questions)
+// GIT & Hepatobiliary-II Module - Block-K
+// Mix of Scenario (50%) and Theory (50%)
+// Correct answers: A=2, B=2, C=3, D=2, E=2
+// ============================================================
+
+{
+    "id": 92,
+    "subject": "medicine",
+    "question": "A 55-year-old man with long-standing GERD presents with heartburn that wakes him at night. He has been taking over-the-counter antacids with minimal relief. Which of the following is the most appropriate first-line medical therapy for symptom control and healing of erosive esophagitis?",
+    "options": [
+        "H2 receptor antagonist (famotidine)",
+        "Proton pump inhibitor (omeprazole)",
+        "Prokinetic agent (metoclopramide)",
+        "Sucralfate suspension",
+        "Baclofen"
+    ],
+    "correct": 1,
+    "explanation": "PPIs are first-line for moderate to severe GERD and erosive esophagitis as they provide superior acid suppression and healing rates compared to H2 blockers."
+},
+{
+    "id": 93,
+    "subject": "medicine",
+    "question": "A 70-year-old man presents with progressive dysphagia to solids, weight loss, and odynophagia over 4 months. He has a history of long-standing GERD and Barrett esophagus. Upper endoscopy reveals a nodular mass in the distal esophagus. Biopsy shows adenocarcinoma. Which of the following is the most significant risk factor for this malignancy?",
+    "options": [
+        "Helicobacter pylori infection",
+        "Barrett esophagus with intestinal metaplasia",
+        "Tobacco use",
+        "Alcohol consumption",
+        "Family history of gastric cancer"
+    ],
+    "correct": 1,
+    "explanation": "Barrett esophagus (intestinal metaplasia) due to chronic GERD is the most significant risk factor for esophageal adenocarcinoma, carrying a 30-125 times increased risk."
+},
+{
+    "id": 94,
+    "subject": "medicine",
+    "question": "A 45-year-old woman presents with recurrent painful oral ulcers that interfere with eating. The ulcers are shallow, round, with a yellow-gray base and erythematous halo, lasting 7-10 days. She has no systemic symptoms. Which of the following is the most likely diagnosis and first-line topical treatment?",
+    "options": [
+        "Herpetic stomatitis; acyclovir cream",
+        "Aphthous ulcer; topical corticosteroid (triamcinolone acetonide)",
+        "Oral lichen planus; topical retinoid",
+        "Behcet disease; systemic corticosteroid",
+        "Squamous cell carcinoma; surgical excision"
+    ],
+    "correct": 1,
+    "explanation": "Recurrent aphthous stomatitis (RAS) is common, presenting with painful ulcers. Topical corticosteroids are first-line for minor aphthous ulcers to reduce inflammation and pain."
+},
+{
+    "id": 95,
+    "subject": "medicine",
+    "question": "A 35-year-old man presents with acute epigastric pain, nausea, and vomiting. He reports melena for 2 days. He has been taking ibuprofen daily for knee pain. Endoscopy reveals a 1.5 cm gastric antral ulcer with a clean base. Which of the following statements about H. pylori testing and treatment in this patient is correct?",
+    "options": [
+        "H. pylori testing is not indicated for NSAID-induced ulcers",
+        "Test for H. pylori and treat if positive; continue NSAIDs",
+        "Test for H. pylori and treat if positive; discontinue NSAIDs",
+        "Empiric H. pylori treatment without testing",
+        "H. pylori testing only if ulcer recurs after NSAID cessation"
+    ],
+    "correct": 2,
+    "explanation": "All patients with peptic ulcer disease should be tested for H. pylori. If positive, eradication therapy is given. NSAIDs should be discontinued if possible."
+},
+{
+    "id": 96,
+    "subject": "medicine",
+    "question": "A 60-year-old woman with rheumatoid arthritis on long-term NSAIDs presents with melena and lightheadedness. Her hemoglobin is 7.5 g/dL. She is hemodynamically stable after fluid resuscitation. Which of the following is the most appropriate next step in management?",
+    "options": [
+        "Start intravenous PPI and schedule endoscopy within 24 hours",
+        "Immediate blood transfusion and surgical consultation",
+        "Discharge with oral PPI and iron supplementation",
+        "Start octreotide infusion and arrange for colonoscopy",
+        "Administer vitamin K and fresh frozen plasma"
+    ],
+    "correct": 0,
+    "explanation": "Hemodynamically stable patients with upper GI bleeding should receive IV PPI and undergo endoscopy within 24 hours to identify the bleeding source and perform therapy."
+},
+{
+    "id": 97,
+    "subject": "medicine",
+    "question": "A 50-year-old man with cirrhosis secondary to hepatitis C presents with confusion, asterixis, and drowsiness. Serum ammonia is elevated. Which of the following is the most appropriate first-line pharmacologic treatment for hepatic encephalopathy?",
+    "options": [
+        "Rifaximin",
+        "Lactulose",
+        "Neomycin",
+        "Metronidazole",
+        "Branch chain amino acids"
+    ],
+    "correct": 1,
+    "explanation": "Lactulose is first-line for hepatic encephalopathy. It acidifies the colon, converting NH3 to NH4+ (which cannot be absorbed), and acts as an osmotic laxative."
+},
+{
+    "id": 98,
+    "subject": "medicine",
+    "question": "A 65-year-old man with chronic hepatitis B and cirrhosis presents with right upper quadrant pain and a palpable abdominal mass. Ultrasound shows a 5 cm mass in the right hepatic lobe with arterial hyperenhancement. Serum AFP is 400 ng/mL. Which of the following is the most likely diagnosis and what is the recommended screening modality for at-risk patients?",
+    "options": [
+        "Hepatic adenoma; annual MRI",
+        "Hepatocellular carcinoma; abdominal ultrasound every 6 months",
+        "Cholangiocarcinoma; annual CT scan",
+        "Metastatic colon cancer; annual colonoscopy",
+        "Focal nodular hyperplasia; no follow-up needed"
+    ],
+    "correct": 1,
+    "explanation": "HCC is common in cirrhotic patients. Screening with abdominal ultrasound every 6 months (with or without AFP) is recommended for at-risk patients to detect early-stage HCC."
+},
+{
+    "id": 99,
+    "subject": "medicine",
+    "question": "A 30-year-old woman presents with chronic diarrhea (6-8 watery stools per day), abdominal pain, and fatigue for 6 months. She has a history of type 1 diabetes. Colonoscopy shows continuous mucosal inflammation from rectum to descending colon with granularity, friability, and pseudopolyps. Biopsy shows crypt abscesses. Which of the following is the most likely diagnosis?",
+    "options": [
+        "Crohn disease",
+        "Ulcerative colitis",
+        "Celiac disease",
+        "Ischemic colitis",
+        "Irritable bowel syndrome"
+    ],
+    "correct": 1,
+    "explanation": "Ulcerative colitis presents with continuous mucosal inflammation starting at the rectum, crypt abscesses, and is associated with extraintestinal manifestations including type 1 diabetes."
+},
+{
+    "id": 100,
+    "subject": "medicine",
+    "question": "A 28-year-old man presents with recurrent episodes of abdominal pain, diarrhea, and weight loss. He also has oral ulcers and a history of uveitis. Colonoscopy shows skip lesions with cobblestone mucosa and deep fissuring ulcers. Which of the following is the most distinguishing feature of Crohn disease compared to ulcerative colitis?",
+    "options": [
+        "Continuous involvement from rectum to cecum",
+        "Crypt abscesses on biopsy",
+        "Transmural inflammation with non-caseating granulomas",
+        "Bloody diarrhea as the predominant symptom",
+        "Primary sclerosing cholangitis association"
+    ],
+    "correct": 2,
+    "explanation": "Transmural inflammation and non-caseating granulomas are characteristic of Crohn disease, while UC shows mucosal inflammation and crypt abscesses without granulomas."
+},
+{
+    "id": 101,
+    "subject": "medicine",
+    "question": "A 45-year-old woman presents with chronic, alternating diarrhea and constipation, abdominal bloating, and pain relieved by defecation. She has no weight loss or nocturnal symptoms. Physical examination and routine labs are normal. Which of the following is the most likely diagnosis and what is the first-line pharmacologic treatment for pain and bloating?",
+    "options": [
+        "Inflammatory bowel disease; mesalamine",
+        "Celiac disease; gluten-free diet",
+        "Irritable bowel syndrome; antispasmodic (hyoscine or dicyclomine)",
+        "Chronic pancreatitis; pancreatic enzymes",
+        "Lactose intolerance; lactase supplements"
+    ],
+    "correct": 2,
+    "explanation": "IBS is diagnosed by Rome IV criteria (abdominal pain with defecation, change in stool frequency/form). Antispasmodics (anticholinergics) are first-line for pain and bloating."
+},
+{
+    "id": 102,
+    "subject": "medicine",
+    "question": "A 55-year-old man with cirrhosis and esophageal varices presents with hematemesis. After resuscitation, endoscopy confirms active variceal bleeding. Band ligation is performed. Which of the following medications should be given as an adjunct to endoscopic therapy to reduce rebleeding and mortality?",
+    "options": [
+        "Propranolol",
+        "Spironolactone",
+        "Octreotide",
+        "Omeprazole",
+        "Metoclopramide"
+    ],
+    "correct": 2,
+    "explanation": "Octreotide (somatostatin analogue) reduces portal pressure and splanchnic blood flow. It is given as an adjunct to endoscopic therapy for acute variceal bleeding to improve outcomes."
+},
+
+
+// ============================================================
+// SURGERY MCQs (12 questions)
+// GIT & Hepatobiliary-II Module - Block-K
+// Mix of Scenario (50%) and Theory (50%)
+// Correct answers: A=3, B=2, C=3, D=2, E=2
+// ============================================================
+
+{
+    "id": 103,
+    "subject": "surgery",
+    "question": "A 65-year-old man presents with progressive dysphagia to solids over 3 months and weight loss of 10 kg. Barium swallow shows a irregular stricture in the mid-esophagus. Endoscopy reveals an ulcerated mass with heaped-up edges. Biopsy confirms squamous cell carcinoma. Which of the following is the most significant risk factor for this type of esophageal cancer?",
+    "options": [
+        "Barrett esophagus",
+        "Alcohol and tobacco use",
+        "GERD",
+        "Helicobacter pylori infection",
+        "Family history of gastric cancer"
+    ],
+    "correct": 1,
+    "explanation": "Squamous cell carcinoma of the esophagus is strongly associated with alcohol and tobacco use. Barrett esophagus is a risk factor for adenocarcinoma, not squamous cell."
+},
+{
+    "id": 104,
+    "subject": "surgery",
+    "question": "A 50-year-old man presents with epigastric pain, early satiety, and weight loss for 4 months. He has a history of H. pylori infection. Upper endoscopy shows an ulcerated mass in the gastric antrum with linitis plastica appearance. Biopsy reveals signet ring cells. Which of the following is the most characteristic feature of this type of gastric carcinoma?",
+    "options": [
+        "Well-demarcated polypoid mass",
+        "Diffuse infiltration of stomach wall causing thickening and rigidity",
+        "Association with chronic NSAID use",
+        "Excellent prognosis with early detection",
+        "Predominantly occurs in the cardia"
+    ],
+    "correct": 1,
+    "explanation": "Linitis plastica (diffuse-type gastric adenocarcinoma with signet ring cells) causes diffuse infiltration and thickening of the gastric wall (leather bottle appearance), often diagnosed late."
+},
+{
+    "id": 105,
+    "subject": "surgery",
+    "question": "A 30-year-old man presents with acute onset of colicky periumbilical pain that later localizes to the right lower quadrant, associated with nausea and anorexia. He has low-grade fever and tenderness at McBurney point with rebound tenderness. Which of the following is the most likely diagnosis and the most appropriate next step?",
+    "options": [
+        "Acute cholecystitis; abdominal ultrasound",
+        "Acute appendicitis; surgical consultation for appendectomy",
+        "Diverticulitis; CT abdomen",
+        "Peptic ulcer perforation; erect chest X-ray",
+        "Renal colic; non-contrast CT"
+    ],
+    "correct": 1,
+    "explanation": "Classic presentation of acute appendicitis includes migratory pain from periumbilical to RLQ, anorexia, nausea, and tenderness at McBurney point. Appendectomy is the standard treatment."
+},
+{
+    "id": 106,
+    "subject": "surgery",
+    "question": "A 70-year-old woman presents with colicky abdominal pain, vomiting, constipation, and abdominal distension. She has a history of hysterectomy 15 years ago. Abdominal X-ray shows dilated small bowel loops with air-fluid levels. Which of the following is the most common cause of small bowel obstruction in this patient?",
+    "options": [
+        "Hernia",
+        "Adhesions from prior surgery",
+        "Intussusception",
+        "Gallstone ileus",
+        "Crohn disease"
+    ],
+    "correct": 1,
+    "explanation": "Postoperative adhesions are the most common cause of small bowel obstruction in adults with prior abdominal or pelvic surgery, accounting for 60-70% of cases."
+},
+{
+    "id": 107,
+    "subject": "surgery",
+    "question": "A 55-year-old man presents with severe right upper quadrant pain, fever, and jaundice. Ultrasound shows multiple gallstones, a thickened gallbladder wall, and a dilated common bile duct. ERCP reveals a stone impacted in the ampulla of Vater with pus seen draining from the papilla. Which of the following is the most appropriate next step in management?",
+    "options": [
+        "Elective cholecystectomy in 6 weeks",
+        "Emergency cholecystectomy with CBD exploration",
+        "ERCP with sphincterotomy and stone extraction",
+        "Percutaneous cholecystostomy",
+        "Oral ursodeoxycholic acid therapy"
+    ],
+    "correct": 2,
+    "explanation": "Cholangitis (suppuration from impacted CBD stone) is a medical emergency requiring urgent ERCP with sphincterotomy and stone extraction. Cholecystectomy is done later."
+},
+{
+    "id": 108,
+    "subject": "surgery",
+    "question": "A 45-year-old woman presents with episodic right upper quadrant pain, especially after fatty meals. Ultrasound shows multiple gallstones. She is asymptomatic between episodes. Which of the following is the most appropriate management for this patient?",
+    "options": [
+        "Oral dissolution therapy with ursodeoxycholic acid",
+        "Laparoscopic cholecystectomy",
+        "Extracorporeal shock wave lithotripsy",
+        "Observation with dietary modification",
+        "ERCP with sphincterotomy"
+    ],
+    "correct": 3,
+    "explanation": "Asymptomatic gallstones (incidental findings) in a healthy patient do not require surgery. Cholecystectomy is indicated for symptomatic stones or complications."
+},
+{
+    "id": 109,
+    "subject": "surgery",
+    "question": "A 40-year-old man presents with severe epigastric pain radiating to the back, nausea, and vomiting. He has a history of heavy alcohol use. Serum amylase is 1200 U/L (normal <100), and lipase is 1500 U/L. CT abdomen shows diffuse pancreatic enlargement with peripancreatic stranding. Which of the following is the most appropriate initial management?",
+    "options": [
+        "Oral pancreatic enzyme supplements",
+        "Emergency pancreatic necrosectomy",
+        "Aggressive intravenous fluid resuscitation and supportive care",
+        "Octreotide infusion",
+        "ERCP with sphincterotomy"
+    ],
+    "correct": 2,
+    "explanation": "Initial management of acute pancreatitis includes aggressive IV fluid resuscitation, pain control, NPO initially, and monitoring for complications. ERCP is for biliary pancreatitis with cholangitis."
+},
+{
+    "id": 110,
+    "subject": "surgery",
+    "question": "A 60-year-old woman presents with painless jaundice, dark urine, clay-colored stools, and weight loss. CT shows a hypodense mass in the head of the pancreas with dilation of the common bile duct and pancreatic duct (double duct sign). Which of the following is the most likely diagnosis and what tumor marker is associated with this condition?",
+    "options": [
+        "Pancreatic neuroendocrine tumor; chromogranin A",
+        "Pancreatic adenocarcinoma; CA 19-9",
+        "Autoimmune pancreatitis; IgG4",
+        "Pancreatic pseudocyst; amylase",
+        "Cholangiocarcinoma; CA 19-9"
+    ],
+    "correct": 1,
+    "explanation": "Painless jaundice with double duct sign is classic for pancreatic head adenocarcinoma. CA 19-9 is a tumor marker used for monitoring, though not diagnostic."
+},
+{
+    "id": 111,
+    "subject": "surgery",
+    "question": "A 35-year-old man from a sheep-farming region presents with right upper quadrant pain, hepatomegaly, and eosinophilia. Ultrasound shows a large cystic lesion in the liver with internal septations and daughter cysts. Which of the following is the most likely diagnosis and what is the most important precaution during surgical management?",
+    "options": [
+        "Pyogenic liver abscess; antibiotic coverage",
+        "Amebic liver abscess; metronidazole therapy",
+        "Hydatid cyst (Echinococcus); avoid cyst spillage to prevent anaphylaxis and dissemination",
+        "Simple hepatic cyst; marsupialization",
+        "Hepatocellular carcinoma; resection"
+    ],
+    "correct": 2,
+    "explanation": "Hydatid cyst from Echinococcus granulosus is endemic in sheep-raising areas. Surgical removal must be done carefully to avoid spillage, which can cause anaphylaxis and recurrence."
+},
+{
+    "id": 112,
+    "subject": "surgery",
+    "question": "A 60-year-old woman presents with chronic constipation and bright red blood per rectum. On examination, she has external hemorrhoids. Which of the following is the most important red flag symptom that warrants further investigation for colorectal cancer?",
+    "options": [
+        "Painless rectal bleeding with bright red blood",
+        "Change in bowel habit with alternating diarrhea and constipation",
+        "Weight loss, change in caliber of stools, and iron deficiency anemia",
+        "Pruritus ani",
+        "Prolapse of hemorrhoids with defecation"
+    ],
+    "correct": 2,
+    "explanation": "Red flags for colorectal cancer include weight loss, change in stool caliber (pencil-thin stools), iron deficiency anemia, rectal bleeding, and family history. These warrant colonoscopy."
+},
+{
+    "id": 113,
+    "subject": "surgery",
+    "question": "A 45-year-old man presents with recurrent episodes of right lower quadrant pain, diarrhea, and perianal fistulas. Colonoscopy shows skip lesions with cobblestone mucosa and deep fissuring ulcers in the terminal ileum and cecum. Which of the following is the most characteristic extraintestinal manifestation of this condition?",
+    "options": [
+        "Primary sclerosing cholangitis",
+        "Uveitis and erythema nodosum",
+        "Sacroiliitis",
+        "Pyoderma gangrenosum",
+        "Perianal fistulas and abscesses"
+    ],
+    "correct": 4,
+    "explanation": "Crohn disease is characterized by perianal disease (fistulas, abscesses, fissures) in 20-40% of patients. Primary sclerosing cholangitis is more associated with ulcerative colitis."
+},
+{
+    "id": 114,
+    "subject": "surgery",
+    "question": "A 25-year-old man presents with acute onset of severe, colicky abdominal pain, vomiting, and passage of red currant jelly stools. On examination, a sausage-shaped mass is palpable in the right upper quadrant. Which of the following is the most likely diagnosis and what is the most common age group?",
+    "options": [
+        "Appendicitis; adults over 40",
+        "Intussusception; children 6 months to 2 years",
+        "Volvulus; elderly",
+        "Meckel diverticulum; adolescents",
+        "Pyloric stenosis; infants under 3 months"
+    ],
+    "correct": 1,
+    "explanation": "Intussusception presents with colicky pain, currant jelly stools, and a sausage-shaped mass. It is most common in children aged 6 months to 2 years and often idiopathic."
+}
+
+		,
+		
+		
+		
+		// ============================================================
+// MINOR SUBJECTS MCQs (6 questions)
+// Includes: Pediatrics (3), Family Medicine (2), PRIME/Med Ed (1)
+// GIT & Hepatobiliary-II Module - Block-K
+// ============================================================
+
+{
+    "id": 115,
+    "subject": "minor",
+    "question": "A 2-week-old term newborn presents with persistent jaundice since day 3 of life. The baby is breastfeeding well, has normal weight gain, and passes yellow stools. Total bilirubin is 12 mg/dL with direct fraction 0.5 mg/dL. Physical examination is normal. Which of the following is the most likely diagnosis and appropriate management?",
+    "options": [
+        "Crigler-Najjar syndrome; exchange transfusion",
+        "Biliary atresia; Kasai portoenterostomy",
+        "Breast milk jaundice; continue breastfeeding with monitoring",
+        "Gilbert syndrome; phenobarbital therapy",
+        "Neonatal hepatitis; antiviral therapy"
+    ],
+    "correct": 2,
+    "explanation": "Breast milk jaundice presents after first week of life in healthy breastfed infants with unconjugated hyperbilirubinemia. It is benign and resolves spontaneously; breastfeeding should continue."
+},
+{
+    "id": 116,
+    "subject": "minor",
+    "question": "A 6-year-old child presents with acute onset of jaundice, dark urine, and fatigue. The mother reports that the child had a fever and nausea 1 week ago. There is no history of travel or blood transfusion. Liver function tests show ALT 1800 U/L, AST 1500 U/L, total bilirubin 6 mg/dL. Which of the following serologic markers confirms acute hepatitis A infection in this child?",
+    "options": [
+        "HBsAg positive",
+        "IgM anti-HAV positive",
+        "IgG anti-HAV positive",
+        "Anti-HCV positive",
+        "IgM anti-HBc positive"
+    ],
+    "correct": 1,
+    "explanation": "IgM anti-HAV appears at symptom onset and indicates acute hepatitis A infection. IgG anti-HAV indicates past infection or vaccination. Hepatitis A is self-limited in children."
+},
+{
+    "id": 117,
+    "subject": "minor",
+    "question": "A 3-year-old child presents with chronic, foul-smelling, watery diarrhea, abdominal distension, and failure to thrive for 4 months. The child has poor weight gain and irritability. Stool studies show elevated fecal fat. Which of the following serologic tests is the most appropriate initial screening test for suspected celiac disease in this child?",
+    "options": [
+        "Anti-tissue transglutaminase (anti-tTG) IgA with total IgA level",
+        "Anti-endomysial (EMA) IgG",
+        "Anti-deamidated gliadin peptide (DGP) IgG",
+        "HLA-DQ2 and HLA-DQ8 typing",
+        "Small bowel biopsy"
+    ],
+    "correct": 0,
+    "explanation": "Anti-tTG IgA is the preferred initial screening test for celiac disease. Total IgA should be measured concurrently to rule out IgA deficiency, which would cause false-negative results."
+},
+{
+    "id": 118,
+    "subject": "minor",
+    "question": "A 28-year-old patient presents to a family medicine clinic with acute watery diarrhea, fever, and abdominal cramps for 2 days after eating at a restaurant. He has no bloody stools and is able to tolerate oral fluids. Which of the following is the most appropriate management in the primary care setting?",
+    "options": [
+        "Oral ciprofloxacin empirically",
+        "Stool culture and ova/parasite examination before treatment",
+        "Oral rehydration and symptomatic management with counseling on red flags",
+        "Intravenous fluids and hospital admission",
+        "Loperamide immediately to stop diarrhea"
+    ],
+    "correct": 2,
+    "explanation": "In a healthy patient with mild acute watery diarrhea without red flags (bloody stools, high fever, severe dehydration), oral rehydration and symptomatic care is appropriate. Antibiotics are not indicated."
+},
+{
+    "id": 119,
+    "subject": "minor",
+    "question": "A 45-year-old patient with chronic hepatitis B is being followed in a family medicine clinic. He has normal ALT, HBV DNA <2000 IU/mL, and no evidence of cirrhosis. Which of the following is the most appropriate management in the primary care setting?",
+    "options": [
+        "Start entecavir immediately",
+        "Monitor ALT, HBV DNA, and liver imaging every 6-12 months",
+        "Refer immediately to hepatology",
+        "Start pegylated interferon",
+        "No follow-up needed"
+    ],
+    "correct": 1,
+    "explanation": "Inactive chronic hepatitis B carriers (normal ALT, low HBV DNA, no cirrhosis) do not require antiviral therapy but need regular monitoring (every 6-12 months) for disease reactivation and HCC surveillance."
+},
+{
+    "id": 120,
+    "subject": "minor",
+    "question": "A medical school is revising its curriculum to better address the health needs of the surrounding community. The dean introduces the concept of social accountability. According to the World Health Organization (WHO), which of the following best defines social accountability of a medical school?",
+    "options": [
+        "The obligation to publish research findings in peer-reviewed journals",
+        "The responsibility to produce graduates who pass licensing examinations",
+        "The obligation to direct education, research, and service activities toward addressing the priority health concerns of the community and nation",
+        "The requirement to provide free medical care to all patients",
+        "The duty to maintain accreditation standards set by regulatory bodies"
+    ],
+    "correct": 2,
+    "explanation": "Social accountability in medical education, as defined by WHO, is the obligation to direct education, research, and service activities toward addressing the priority health concerns of the community, region, and nation."
+}
+		
+	   
+	   
+	   
+	   
+	   
+	   
+	   
+    ];
+
+    // ============================================================
+    // RENDERING ENGINE
+    // ============================================================
+    let timerInterval;
+    let timeRemaining = 135 * 60; // 135 minutes
+
+    function formatTime(s) {
+        let h = Math.floor(s / 3600);
+        let m = Math.floor((s % 3600) / 60);
+        let sec = s % 60;
+        return `${h.toString().padStart(2, '0')}:${m.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+    }
+
+    function startTimer() {
+        timerInterval = setInterval(() => {
+            if (timeRemaining <= 0) {
+                clearInterval(timerInterval);
+                alert("Time's up! Submitting your exam.");
+                submitMCQs();
+            } else {
+                timeRemaining--;
+                document.getElementById('timerDisplay').textContent = formatTime(timeRemaining);
+            }
+        }, 1000);
+    }
+
+    function stopTimer() {
+        if (timerInterval) clearInterval(timerInterval);
+    }
+
+    let userAnswers = new Array(questions.length).fill(null);
+    let submitted = false;
+
+    function startTest() {
+        if (questions.length === 0) {
+            alert("No MCQs loaded yet. Please add questions to the 'questions' array first.");
+            return;
+        }
+        document.getElementById('weightageSection').style.display = 'none';
+        document.getElementById('testSection').style.display = 'block';
+        renderMCQs();
+        startTimer();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderScorePanel(correctCount = null, subjectScores = null) {
+        const container = document.getElementById('scorePanelContainer');
+        if (!submitted) {
+            container.classList.add('hidden-panel');
+            container.innerHTML = '';
+        } else {
+            const score = correctCount !== null ? correctCount : 0;
+            let subjectHtml = '';
+            if (subjectScores) {
+                subjectHtml = `<div class="score-detail">
+                    <span>Pathology: <span>${subjectScores.pathology || 0}</span>/41</span>
+                    <span>Pharmacology: <span>${subjectScores.pharmacology || 0}</span>/16</span>
+                    <span>Forensic Medicine: <span>${subjectScores.forensic || 0}</span>/16</span>
+                    <span>Community Medicine: <span>${subjectScores.community || 0}</span>/18</span>
+                    <span>Medicine: <span>${subjectScores.medicine || 0}</span>/11</span>
+                    <span>Surgery: <span>${subjectScores.surgery || 0}</span>/12</span>
+                    <span>Minor Subjects: <span>${subjectScores.minor || 0}</span>/6</span>
+                </div>`;
+            }
+            container.classList.remove('hidden-panel');
+            container.innerHTML = `
+                <div class="score-title"><i class="fas fa-chart-simple"></i> Score Card</div>
+                <div class="score-value">${score}/${questions.length}</div>
+                ${subjectHtml}
+            `;
+        }
+    }
+
+    function calculateSubjectScores() {
+        const scores = {
+            pathology: 0, pharmacology: 0, forensic: 0,
+            community: 0, medicine: 0, surgery: 0, minor: 0
+        };
+        
+        for (let i = 0; i < questions.length; i++) {
+            const subject = questions[i].subject;
+            if (scores.hasOwnProperty(subject)) {
+                if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) {
+                    scores[subject]++;
+                }
+            }
+        }
+        return scores;
+    }
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return str.replace(/[&<>]/g, function(m) {
+            if (m === '&') return '&amp;';
+            if (m === '<') return '&lt;';
+            if (m === '>') return '&gt;';
+            return m;
+        });
+    }
+
+    function renderMCQs() {
+        if (!questions.length) {
+            document.getElementById('mcqContent').innerHTML = '<div style="text-align:center;padding:60px 20px;background:white;border-radius:24px;"><i class="fas fa-info-circle" style="font-size:3rem;color:#1ecbe1;"></i><p style="margin-top:20px;font-size:1.1rem;color:#15304c;">No MCQs loaded.</p><p style="margin-top:10px;color:#5a7d9a;">Please add your Block-K questions to the "questions" array.</p></div>';
+            return;
+        }
+
+        let html = '';
+        questions.forEach((q, idx) => {
+            const number = idx + 1;
+            const saved = userAnswers[idx];
+            let optionsHtml = '';
+            q.options.forEach((opt, optIdx) => {
+                let optionClass = 'option';
+                if (submitted) {
+                    if (optIdx === q.correct) optionClass += ' correct-option';
+                    else if (saved === optIdx && saved !== q.correct) optionClass += ' wrong-option';
+                    else if (saved === optIdx) optionClass += ' selected';
+                } else {
+                    if (saved === optIdx) optionClass += ' selected';
+                }
+                optionsHtml += `<div class="${optionClass}" data-q="${idx}" data-opt="${optIdx}">${String.fromCharCode(65+optIdx)}. ${escapeHtml(opt)}</div>`;
+            });
+            
+            let explClass = 'explanation-box';
+            let cardClass = '';
+            if (submitted) {
+                explClass += ' show';
+                if (saved === null) cardClass = 'unanswered-ans';
+                else if (saved === q.correct) cardClass = 'correct-ans';
+                else cardClass = 'wrong-ans';
+            }
+            
+            html += `
+<div class="mcq-card ${cardClass}" id="card-${idx}">
+    <div class="q-num"><i class="fas fa-question-circle" style="color:#1ecbe1;"></i> Q${number}</div>
+    <div class="question-text">${escapeHtml(q.question)}</div>
+    <div class="options">${optionsHtml}</div>
+    <div class="${explClass}" id="exp-${idx}">
+        <div class="exp-title"><i class="fas fa-lightbulb"></i> Explanation</div>
+        ${escapeHtml(q.explanation)}
+    </div>
+</div>`;
+        });
+        
+        html += `<div class="submit-wrapper"><button id="submitBtn" class="primary-btn"><i class=""></i>Submit Exam</button></div>`;
+        document.getElementById('mcqContent').innerHTML = html;
+        
+        const btn = document.getElementById('submitBtn');
+        if (btn) {
+            if (submitted) {
+                btn.innerHTML = '<i class=""></i>Submitted';
+                btn.classList.add('disabled-btn');
+                btn.disabled = true;
+            } else {
+                btn.onclick = function() { submitMCQs(); };
+            }
+        }
+        
+        if (!submitted) {
+            document.querySelectorAll('#mcqContent .option').forEach(opt => {
+                opt.addEventListener('click', function(e) {
+                    if (submitted) return;
+                    const qIdx = this.dataset.q;
+                    const optIdx = parseInt(this.dataset.opt);
+                    const parentOptions = this.parentElement.children;
+                    for (let el of parentOptions) {
+                        el.classList.remove('selected');
+                    }
+                    this.classList.add('selected');
+                    userAnswers[qIdx] = optIdx;
+                });
+            });
+        }
+    }
+
+    window.submitMCQs = function() {
+        if (submitted) return;
+        stopTimer();
+        submitted = true;
+        let correctCount = 0;
+        for (let i = 0; i < questions.length; i++) {
+            if (userAnswers[i] !== null && userAnswers[i] === questions[i].correct) correctCount++;
+        }
+        const subjectScores = calculateSubjectScores();
+        renderScorePanel(correctCount, subjectScores);
+        renderMCQs();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+</script>
+</body>
+</html>
